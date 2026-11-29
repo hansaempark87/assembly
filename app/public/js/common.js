@@ -392,6 +392,41 @@
   } catch (_) { /* storage unavailable */ }
   document.addEventListener('DOMContentLoaded', initTheme);
 
+  // ---- scrollable menus: bring the current item into view, drop the edge fade at the end ----
+  function initMenus() {
+    document.querySelectorAll('.subnav, .nav').forEach((nav) => {
+      const cur = nav.querySelector('[aria-current="page"]');
+      if (cur && nav.scrollWidth > nav.clientWidth) {
+        const left = cur.offsetLeft - nav.offsetLeft;
+        if (left + cur.offsetWidth > nav.clientWidth - 24) nav.scrollLeft = left - 16;
+      }
+      const edge = () => nav.classList.toggle('at-end', nav.scrollLeft + nav.clientWidth >= nav.scrollWidth - 4);
+      nav.addEventListener('scroll', edge, { passive: true });
+      edge();
+    });
+  }
+  document.addEventListener('DOMContentLoaded', initMenus);
+
+  // wide tables in a scroll box: fade the right edge and say it scrolls, until the end is reached
+  function scrollHints(root) {
+    (root || document).querySelectorAll('.pt-wrap').forEach((w) => {
+      if (w.dataset.hint) return;
+      w.dataset.hint = '1';
+      const hint = document.createElement('p');
+      hint.className = 'scroll-hint';
+      hint.textContent = '옆으로 밀어서 더 보기 →';
+      w.after(hint);
+      const edge = () => {
+        const more = w.scrollWidth > w.clientWidth + 4 && w.scrollLeft + w.clientWidth < w.scrollWidth - 4;
+        w.classList.toggle('has-more', more);
+        hint.hidden = w.scrollWidth <= w.clientWidth + 4;
+      };
+      w.addEventListener('scroll', edge, { passive: true });
+      window.addEventListener('resize', edge);
+      edge();
+    });
+  }
+
 
   // ---------- plenary votes ----------
   const CHOICE = {
@@ -636,5 +671,5 @@
       .catch(() => { el.hidden = true; });
   }
 
-  window.NA = { shareBar, PARTY_COLOR, partyColor, pager, view, kdate, CHOICE, partyOrder, hemicycle, loadVoteIndex, reveal, esc, num, pct, topText, GRADE_BAND, rankText, statusText, roleText, gradeBadge, median, mean, loadMembers, METRICS, tip, stripPlot, stackedBar, meter, memberCombo, poll, billSum, PL, PL_LABEL, PL_COL, pledgeRing, pledgeRows, pledgeItems, pledgeLegend };
+  window.NA = { scrollHints, shareBar, PARTY_COLOR, partyColor, pager, view, kdate, CHOICE, partyOrder, hemicycle, loadVoteIndex, reveal, esc, num, pct, topText, GRADE_BAND, rankText, statusText, roleText, gradeBadge, median, mean, loadMembers, METRICS, tip, stripPlot, stackedBar, meter, memberCombo, poll, billSum, PL, PL_LABEL, PL_COL, pledgeRing, pledgeRows, pledgeItems, pledgeLegend };
 })();

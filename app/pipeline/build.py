@@ -976,6 +976,36 @@ def audit_data(S, scores):
                           f, ensure_ascii=False, separators=(',', ':'))
 
 
+def highlights():
+    """public/highlights.json: the few headline numbers the home page shows for pledges and polls,
+    read back from pledge-data.json and poll-data.json so the home page need not load them."""
+    out = {}
+    pl = APP / 'public' / 'pledge-data.json'
+    if pl.exists():
+        d = json.load(open(pl, encoding='utf-8'))
+        if d.get('members'):
+            out['pledges'] = {'checked': d['checked'], 'rate': round(100 * d['total'][0] / max(1, sum(d['total']))),
+                              'members': len(d['members']), 'pledges': sum(d['total']),
+                              'zero': sum(1 for m in d['members'] if not m['c'][0])}
+    po = APP / 'public' / 'poll-data.json'
+    if po.exists():
+        d = json.load(open(po, encoding='utf-8'))
+        if d.get('president'):
+            last, prev = d['president'][-1], (d['president'][-2] if len(d['president']) > 1 else None)
+            out['polls'] = {'date': last[0], 'approve': last[1], 'disapprove': last[2],
+                            'prev': prev[1] if prev and prev[3] == last[3] else None,
+                            'topics': len(d.get('topics', [])), 'source': (d.get('latest') or {}).get('source')}
+    au = APP / 'public' / 'audit.json'
+    if au.exists():
+        years = json.load(open(au, encoding='utf-8')).get('years') or {}
+        if years:
+            y = max(years)
+            ms = years[y].get('meetings', [])
+            out['audit'] = {'year': y, 'meetings': len(ms), 'done': sum(1 for m in ms if m.get('status') == 'done')}
+    with open(APP / 'public' / 'highlights.json', 'w', encoding='utf-8') as f:
+        json.dump(out, f, ensure_ascii=False, separators=(',', ':'))
+
+
 def main():
     S = Sources()
     recs = records(S)
@@ -1003,6 +1033,7 @@ def main():
     audit_data(S, load_module(APP / 'lib' / 'score-run.js')['scores'])
     pledge_data(S, load_module(APP / 'lib' / 'score-run.js')['scores'])
     poll_data(S)
+    highlights()
     import og
     og.build_all(recs, load_module(APP / 'lib' / 'score-run.js'), vote_index, APP / 'public' / 'vote-data', S.meta['data_as_of'])
     import stamp

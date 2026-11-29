@@ -309,6 +309,37 @@
     </section>`;
   }
 
+  // in-page menu: hides links to cards that stayed hidden, marks the card in view
+  function setupJump() {
+    const nav = document.getElementById('jump');
+    if (!nav) return;
+    const links = [...nav.querySelectorAll('a')];
+    const target = (a) => document.getElementById(a.getAttribute('href').slice(1));
+    const refresh = () => links.forEach((a) => { const t = target(a); a.hidden = !t || t.hidden; });
+    let ticking = false;
+    const onScroll = () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        ticking = false;
+        refresh();
+        let cur = null;
+        for (const a of links) {
+          const t = target(a);
+          if (t && !t.hidden && t.getBoundingClientRect().top < 140) cur = a;
+        }
+        links.forEach((a) => a.classList.toggle('on', a === cur));
+        if (cur && nav.scrollWidth > nav.clientWidth) {
+          const l = cur.offsetLeft - nav.offsetLeft;
+          if (l < nav.scrollLeft || l + cur.offsetWidth > nav.scrollLeft + nav.clientWidth) nav.scrollLeft = l - 12;
+        }
+      });
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    refresh();
+    setTimeout(refresh, 1500);
+  }
+
   function render(m, all, run) {
     document.title = `${m.name} 의원 출석률·표결 참여·법안 실적 (${m.party || ""} ${(m.district || "").trim()}) — 일하는 국회`;
     const eligible = all.filter((x) => x.eligible);
@@ -397,9 +428,12 @@
         ${summary}
         ${roleNote}
       </section>
+      <nav class="jump" id="jump" aria-label="이 페이지 안에서 이동">
+        <a href="#pledges">공약</a><a href="#metrics">실적</a><a href="#trend-card">추이</a><a href="#areas-card">분야</a><a href="#bills">법안</a><a href="#audit-card">국감</a><a href="#votes-card">표결</a>
+      </nav>
       <section class="card section list-anchor" id="pledges" hidden></section>
       <section class="card section poll" id="poll" hidden></section>
-      <div class="grid grid-2 section">${cards}</div>
+      <div class="grid grid-2 section list-anchor" id="metrics">${cards}</div>
       <section class="card section" id="trend-card"><h2 class="card-title">월별 활동 추이</h2><div class="skeleton">불러오는 중…</div></section>
       <div class="grid grid-2 section">
         <section class="card metric-card" id="areas-card"><h2 class="card-title">관심 분야</h2><div class="skeleton">불러오는 중…</div></section>
@@ -426,6 +460,7 @@
         <a href="/method">평가 방법</a> · <a href="/notes">데이터 처리 기준</a>
       </p>`;
 
+    setupJump();
     shareBar(document.getElementById('share'), { title: `${m.name} 의원 실적 — 일하는 국회`, text: `${m.name} 의원 ${m.grade ? `${m.grade}등급 · 종합 ${m.rank}위` : ''} 의정활동 실적` });
     loadBills(m, all);
     window.NA.poll(document.getElementById('poll'), {
