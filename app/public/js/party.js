@@ -148,6 +148,7 @@
       ${D ? trendCard() : ''}
       <h2 class="section-title section">정당별 상세</h2>
       <div class="grid grid-2">${rows.map(partyCard).join('')}</div>`;
+    window.NA.scrollHints($('parties'));
     if (D) {
       drawTrend(D, big);
       document.querySelectorAll('#agree-card .tab').forEach((b) => b.addEventListener('click', () => {
@@ -155,6 +156,7 @@
         const tmp = document.createElement('div');
         tmp.innerHTML = agreeCard({ ...D, agree_split: b.dataset.k === 'all' ? D.agree : D.agree_split }, big);
         $('agree-body').innerHTML = tmp.querySelector('#agree-body').innerHTML;
+        window.NA.scrollHints($('agree-body'));
       }));
     }
   }).catch((e) => { $('parties').innerHTML = `<div class="card error">${esc(e.message)}</div>`; });

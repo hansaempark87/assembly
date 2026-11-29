@@ -83,6 +83,26 @@
     $('seat-tabs').querySelectorAll('.tab').forEach((t) => t.setAttribute('aria-selected', String(t.dataset.k === mode)));
   }
 
+  // ---------- headline cards: pledges, polls, audit (public/highlights.json) ----------
+  function renderHighlights(h) {
+    const md = (iso) => { const [, mo, d] = iso.split('-').map(Number); return `${mo}.${d}`; };
+    if (h.pledges) {
+      const p = h.pledges;
+      $('hl-pl-num').innerHTML = `${p.rate}%<small>전체 이행률</small>`;
+      $('hl-pl-meta').textContent = `지역구 의원 ${num(p.members)}명 중 ${num(p.zero)}명은 완료한 공약 0개`;
+    }
+    if (h.polls) {
+      const p = h.polls, d = p.prev == null ? null : p.approve - p.prev;
+      const delta = d == null || d === 0 ? '' : ` · 전주 ${d > 0 ? '▲' : '▼'}${Math.abs(d)}%p`;
+      $('hl-po-num').innerHTML = `${p.approve}%<small>대통령 직무 긍정</small>`;
+      $('hl-po-meta').textContent = `부정 ${p.disapprove}%${delta} · ${(p.source || '').replace('한국', '')} ${md(p.date)} 조사`;
+    }
+    if (h.audit) {
+      const a = h.audit;
+      $('hl-au-num').innerHTML = `${num(a.done)}<small>/ ${num(a.meetings)}건 회의록 공개</small>`;
+    }
+  }
+
   // ---------- what changed since the previous update ----------
   const shortDate = (iso) => { const [, mo, d] = iso.split('-').map(Number); return `${mo}.${d}`; };
   function renderWeekly(w) {
@@ -116,15 +136,16 @@
     </div>`;
     $('weekly').innerHTML = `
       <div class="wk-tiles">
-        ${tile('본회의 표결', `${num(v.total)}<small>건</small>`, `여야 대립 ${num(v.clash)} · 만장일치 ${num(v.unanimous)}${v.rejected ? ` · 부결 ${num(v.rejected)}` : ''}`)}
+        ${v.total ? tile('본회의 표결', `${num(v.total)}<small>건</small>`, `여야 대립 ${num(v.clash)} · 만장일치 ${num(v.unanimous)}${v.rejected ? ` · 부결 ${num(v.rejected)}` : ''}`) : ''}
         ${tile('새로 발의된 법안', `${num(b.proposed)}<small>건</small>`, '의원 대표발의 기준')}
-        ${tile('법안 반영', `${num(b.passed + b.alt)}<small>건</small>`, `가결 ${num(b.passed)} · 대안반영 ${num(b.alt)}`)}
-        ${tile('등급 변동', `${num(g.up.length + g.down.length)}<small>명</small>`, `오름 ${num(g.up.length)} · 내림 ${num(g.down.length)}`)}
+        ${b.passed + b.alt ? tile('법안 반영', `${num(b.passed + b.alt)}<small>건</small>`, `가결 ${num(b.passed)} · 대안반영 ${num(b.alt)}`) : ''}
+        ${g.up.length + g.down.length ? tile('등급 변동', `${num(g.up.length + g.down.length)}<small>명</small>`, `오름 ${num(g.up.length)} · 내림 ${num(g.down.length)}`) : ''}
       </div>
-      <div class="grid grid-2 section">
-        <div><h3 class="wk-h">눈여겨볼 표결</h3>${voteItems || '<p class="muted">찬반이 갈린 표결이 없었습니다.</p>'}</div>
-        <div><h3 class="wk-h">가결된 의원 발의 법안</h3>${billItems || '<p class="muted">없습니다.</p>'}</div>
-      </div>
+      ${!v.total ? '<p class="muted wk-none">이번 주에는 본회의 표결이 없었습니다.</p>' : ''}
+      ${voteItems || billItems ? `<div class="grid grid-2 section">
+        ${voteItems ? `<div><h3 class="wk-h">눈여겨볼 표결</h3>${voteItems}</div>` : ''}
+        ${billItems ? `<div><h3 class="wk-h">가결된 의원 발의 법안</h3>${billItems}</div>` : ''}
+      </div>` : ''}
       ${g.up.length + g.down.length ? `<div class="grid grid-2 section">${moveCol(g.up, 'up', '등급 상승')}${moveCol(g.down, 'down', '등급 하락')}</div>` : ''}`;
   }
 
@@ -414,6 +435,7 @@
         renderSeats('party');
         $('seat-tabs').addEventListener('click', (e) => { const t = e.target.closest('.tab'); if (t) renderSeats(t.dataset.k); });
       }
+      if (has('hl')) fetch('/highlights.json').then((r) => (r.ok ? r.json() : Promise.reject())).then(renderHighlights).catch(() => {});
       if (has('weekly-card')) {
         fetch('/weekly.json').then((r) => (r.ok ? r.json() : Promise.reject())).then(renderWeekly)
           .catch(() => { $('weekly-card').hidden = true; });

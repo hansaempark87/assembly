@@ -102,10 +102,37 @@
     }).catch(() => { if (token === agreeToken) el.innerHTML = '<h2 class="card-title">표결 일치율</h2><p class="muted">표결 기록을 불러오지 못했습니다.</p>'; });
   }
 
+  // empty state: offer a ready pair, or members from the same region as the one already picked
+  function suggest(m, side) {
+    const ranked = eligible.filter((x) => x.rank).sort((x, y) => x.rank - y.rank);
+    const btn = (ids, label) => `<button type="button" class="chip" data-pair="${ids.join(',')}">${label}</button>`;
+    let chips;
+    let lead;
+    if (m) {
+      const area = (m.district || '').split(' ')[0];
+      const near = all.filter((x) => x.id !== m.id && area && (x.district || '').split(' ')[0] === area)
+        .sort((x, y) => (x.rank || 999) - (y.rank || 999)).slice(0, 6);
+      lead = near.length ? `${esc(m.name)} 의원과 같은 ${esc(area)} 지역 의원과 비교해 보세요.` : '두 번째 의원을 고르세요.';
+      chips = near.map((x) => btn([x.id], `${esc(x.name)} <small>${esc(x.party || '')}</small>`)).join('');
+    } else {
+      lead = '위에서 두 의원을 고르거나, 아래 예시를 눌러 보세요.';
+      const n = ranked.length;
+      chips = n > 3 ? [btn([ranked[0].id, ranked[1].id], `종합 1위 ${esc(ranked[0].name)} vs 2위 ${esc(ranked[1].name)}`),
+        btn([ranked[0].id, ranked[n - 1].id], `종합 1위 vs 최하위 ${esc(ranked[n - 1].name)}`)].join('') : '';
+    }
+    return `<div class="card cmp-empty"><p>${lead}</p>${chips ? `<div class="chips">${chips}</div>` : ''}
+      <p class="muted">의원 페이지의 '다른 의원과 비교'를 눌러도 바로 비교할 수 있습니다.</p></div>`;
+  }
+
   function render() {
     const { a, b } = sel;
     if (!a || !b) {
-      result.innerHTML = '<div class="card skeleton">비교할 두 의원을 선택하세요.</div>';
+      result.innerHTML = suggest(a || b, a ? 'b' : 'a');
+      result.querySelectorAll('[data-pair]').forEach((btn) => btn.addEventListener('click', () => {
+        const [x, y] = btn.dataset.pair.split(',').map((id) => all.find((m) => m.id === id) || null);
+        if (x && !y) pick(a ? 'b' : (b ? 'a' : 'b'), x);
+        else { pick('a', x); pick('b', y); }
+      }));
       return;
     }
     if (a.id === b.id) {
