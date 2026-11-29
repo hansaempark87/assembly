@@ -1131,19 +1131,40 @@ a.au-chip:hover { text-decoration: none; border-color: var(--accent); }
 .plain-list { margin: 8px 0 12px; padding-left: 1.2em; display: grid; gap: 4px; }
 
 /* ---- polls ---- */
+.po-kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.po-kpi { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 16px 18px; display: flex; flex-direction: column; gap: 4px; }
+.po-kl { font-size: 0.84rem; color: var(--text-2); display: flex; align-items: center; gap: 6px; }
+.po-kpi b { font-size: 2.2rem; line-height: 1.1; font-weight: 800; }
+.po-kpi small { font-size: 0.78rem; color: var(--text-3); }
+.po-chart { position: relative; touch-action: pan-y; }
+.po-cross { stroke: var(--text-3); stroke-width: 1; stroke-dasharray: 3 3; }
+.po-tip { position: absolute; top: 4px; transform: translateX(-50%); background: var(--surface); border: 1px solid var(--border); box-shadow: 0 4px 14px rgba(0,0,0,0.12); border-radius: 10px; padding: 8px 10px; font-size: 0.8rem; display: grid; gap: 2px; pointer-events: none; white-space: nowrap; z-index: 2; }
+.po-tip span { display: flex; align-items: center; gap: 6px; }
+.po-tip i { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+.po-pick { margin-top: 8px; }
+.po-pick .chip, .po-cat { cursor: pointer; border: 1px solid var(--border); background: var(--surface); font: inherit; font-size: 0.82rem; }
+.po-pick .chip { opacity: 0.55; } .po-pick .chip.on { opacity: 1; border-color: var(--text-3); font-weight: 700; }
 #po-cats { margin: 4px 0 14px; }
-.po-cat { cursor: pointer; border: 1px solid var(--border); background: var(--surface); font: inherit; font-size: 0.82rem; }
+.po-cat small { color: var(--text-3); margin-left: 2px; }
 .po-cat.on { background: var(--text); color: var(--bg); border-color: var(--text); font-weight: 700; }
+.po-cat.on small { color: inherit; opacity: 0.7; }
 .po-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-.po-item { border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; }
-.po-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 0.8rem; }
-.po-item h3 { margin: 8px 0 2px; font-size: 1.02rem; line-height: 1.4; }
-.po-q { margin: 0 0 10px; font-size: 0.84rem; color: var(--text-3); }
-.po-bars { display: grid; gap: 6px; }
-.po-bar { display: grid; grid-template-columns: minmax(70px, 34%) minmax(0, 1fr) 42px; gap: 8px; align-items: center; font-size: 0.86rem; }
-.po-lbl { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.po-trk { height: 10px; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
-.po-trk i { display: block; height: 100%; border-radius: 999px; }
-.po-bar b { text-align: right; }
-.po-foot { margin: 10px 0 0; font-size: 0.8rem; color: var(--text-3); }
+.po-item { border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; }
+.po-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 0.78rem; }
+.po-cat-tag { font-weight: 700; color: var(--text-2); }
+.po-item h3 { margin: 0; font-size: 1.02rem; line-height: 1.4; }
+.po-stack { display: flex; height: 30px; border-radius: 8px; overflow: hidden; }
+.po-stack span { display: flex; align-items: center; justify-content: center; font-size: 0.8rem; font-weight: 700; min-width: 0; }
+.po-keys { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 0.82rem; color: var(--text-2); }
+.po-keys span { display: inline-flex; align-items: center; gap: 5px; }
+.po-keys i { width: 10px; height: 10px; border-radius: 3px; display: inline-block; border: 1px solid rgba(0,0,0,0.08); }
+.po-keys b { color: var(--text); }
+.po-foot { margin: 0; font-size: 0.78rem; color: var(--text-3); margin-top: auto; }
 @media (max-width: 760px) { .po-list { grid-template-columns: 1fr; } }
+@media (max-width: 600px) {
+  .po-kpis { gap: 8px; }
+  .po-kpi { padding: 12px; border-radius: 12px; }
+  .po-kpi b { font-size: 1.5rem; }
+  .po-kl { font-size: 0.74rem; } .po-kpi small { font-size: 0.68rem; }
+}
+.po-tip[hidden] { display: none; }
