@@ -821,6 +821,32 @@ def law_data(S, vote_index):
                   f, ensure_ascii=False, separators=(',', ':'))
 
 
+# ---------- laws that change daily life ----------
+
+LAW_SUFFIX = re.compile(r'(\((대안|[^()]*(의원|위원장|정부)[^()]*)\))+$')
+
+
+def life_data(vote_index):
+    """public/life-data.json: laws the plenary passed that touch daily life, with the plain cards
+    pipeline/lifelaw.py wrote (data/source/life-laws.jsonl) and the plenary vote counts."""
+    f = SRC / 'life-laws.jsonl'
+    cards = {r['no']: r for r in read_jsonl('life-laws.jsonl')} if f.exists() else {}
+    laws = [v for v in vote_index if v['kind'] == '법률안' and v['result'] in ('원안가결', '수정가결')]
+    items = []
+    for v in sorted(laws, key=lambda v: (v['date'], v['no']), reverse=True):
+        c = cards.get(v['no'])
+        if not c or c.get('life', 0) < 1 or not c.get('title'):
+            continue
+        items.append({'no': v['no'], 'id': v['id'], 'law': LAW_SUFFIX.sub('', v['name']).strip(), 'date': v['date'],
+                      'topic': c['topic'], 'life': c['life'], 'title': c['title'], 'who': c.get('who', ''),
+                      'ch': c.get('ch', []), 'when': c.get('when', ''), 'y': v['counts'][0], 'n': v['counts'][1]})
+    items.sort(key=lambda x: (x['date'], x['life']), reverse=True)  # within a day, laws touching more people first
+    read = sum(1 for v in laws if v['no'] in cards)
+    with open(APP / 'public' / 'life-data.json', 'w', encoding='utf-8') as fo:
+        json.dump({'passed': len(laws), 'read': read, 'last': max((v['date'] for v in laws), default=None),
+                   'items': items}, fo, ensure_ascii=False, separators=(',', ':'))
+
+
 # ---------- national audit (국정감사) ----------
 
 # committees renamed mid-term: compare under one name
@@ -995,6 +1021,14 @@ def highlights():
             out['polls'] = {'date': last[0], 'approve': last[1], 'disapprove': last[2],
                             'prev': prev[1] if prev and prev[3] == last[3] else None,
                             'topics': len(d.get('topics', [])), 'source': (d.get('latest') or {}).get('source')}
+    lf = APP / 'public' / 'life-data.json'
+    if lf.exists():
+        d = json.load(open(lf, encoding='utf-8'))
+        if d.get('items'):
+            month = d['items'][0]['date'][:7]
+            this = [x for x in d['items'] if x['date'][:7] == month]
+            top = sorted(this, key=lambda x: -x['life'])[0]
+            out['life'] = {'month': month, 'count': len(this), 'title': top['title'], 'total': len(d['items'])}
     au = APP / 'public' / 'audit.json'
     if au.exists():
         years = json.load(open(au, encoding='utf-8')).get('years') or {}
@@ -1029,6 +1063,7 @@ def main():
     weekly(S, cov, vote_index)
     quiz_data(S, vote_index, load_module(APP / 'lib' / 'score-run.js')['scores'])
     law_data(S, vote_index)
+    life_data(vote_index)
     party_data(S)
     audit_data(S, load_module(APP / 'lib' / 'score-run.js')['scores'])
     pledge_data(S, load_module(APP / 'lib' / 'score-run.js')['scores'])

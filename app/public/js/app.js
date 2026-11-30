@@ -86,6 +86,11 @@
   // ---------- headline cards: pledges, polls, audit (public/highlights.json) ----------
   function renderHighlights(h) {
     const md = (iso) => { const [, mo, d] = iso.split('-').map(Number); return `${mo}.${d}`; };
+    if (h.life) {
+      const l = h.life;
+      $('hl-lf-num').innerHTML = `${num(l.count)}개<small>${Number(l.month.slice(5))}월 통과 생활 법</small>`;
+      $('hl-lf-meta').textContent = l.title;
+    }
     if (h.pledges) {
       const p = h.pledges;
       $('hl-pl-num').innerHTML = `${p.rate}%<small>전체 이행률</small>`;
