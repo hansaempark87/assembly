@@ -823,6 +823,15 @@ def law_data(S, vote_index):
 
 # ---------- laws that change daily life ----------
 
+HAN = re.compile(r'[\u4e00-\u9fff]')
+HAN_FIX = {'长': '장', '时': '시', '间': '간', '内': '내'}  # stray Chinese characters the model sometimes slips in
+
+
+def no_han(text):
+    text = ''.join(HAN_FIX.get(ch, ch) for ch in text)
+    return HAN.sub('', text)
+
+
 LAW_SUFFIX = re.compile(r'(\((대안|[^()]*(의원|위원장|정부)[^()]*)\))+$')
 
 
@@ -838,8 +847,8 @@ def life_data(vote_index):
         if not c or c.get('life', 0) < 1 or not c.get('title'):
             continue
         items.append({'no': v['no'], 'id': v['id'], 'law': LAW_SUFFIX.sub('', v['name']).strip(), 'date': v['date'],
-                      'topic': c['topic'], 'life': c['life'], 'title': c['title'], 'who': c.get('who', ''),
-                      'ch': c.get('ch', []), 'when': c.get('when', ''), 'y': v['counts'][0], 'n': v['counts'][1]})
+                      'topic': c['topic'], 'life': c['life'], 'title': no_han(c['title']), 'who': no_han(c.get('who', '')),
+                      'ch': [{'b': no_han(x['b']), 'a': no_han(x['a'])} for x in c.get('ch', [])], 'when': no_han(c.get('when', '')), 'y': v['counts'][0], 'n': v['counts'][1]})
     items.sort(key=lambda x: (x['date'], x['life']), reverse=True)  # within a day, laws touching more people first
     read = sum(1 for v in laws if v['no'] in cards)
     with open(APP / 'public' / 'life-data.json', 'w', encoding='utf-8') as fo:
