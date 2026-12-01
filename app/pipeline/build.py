@@ -1034,10 +1034,12 @@ def highlights():
     if lf.exists():
         d = json.load(open(lf, encoding='utf-8'))
         if d.get('items'):
-            month = d['items'][0]['date'][:7]
-            this = [x for x in d['items'] if x['date'][:7] == month]
-            top = sorted(this, key=lambda x: -x['life'])[0]
-            out['life'] = {'month': month, 'count': len(this), 'title': top['title'], 'total': len(d['items'])}
+            # example: the newest law that touches many people, everyday topics first
+            pref = ['육아·교육', '복지·연금', '주거·부동산', '세금·돈', '건강·의료', '일자리·노동', '소비자·생활']
+            wide = [x for x in d['items'] if x['life'] == 2] or d['items']
+            last = max(x['date'] for x in wide)
+            wide = sorted((x for x in wide if x['date'] == last), key=lambda x: pref.index(x['topic']) if x['topic'] in pref else len(pref))
+            out['life'] = {'total': len(d['items']), 'title': wide[0]['title'], 'date': wide[0]['date']}
     au = APP / 'public' / 'audit.json'
     if au.exists():
         years = json.load(open(au, encoding='utf-8')).get('years') or {}
