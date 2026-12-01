@@ -88,8 +88,8 @@
     const md = (iso) => { const [, mo, d] = iso.split('-').map(Number); return `${mo}.${d}`; };
     if (h.life) {
       const l = h.life;
-      $('hl-lf-num').innerHTML = `${num(l.count)}개<small>${Number(l.month.slice(5))}월 통과 생활 법</small>`;
-      $('hl-lf-meta').textContent = l.title;
+      $('hl-lf-num').innerHTML = `${num(l.total)}개<small>쉬운 말로 정리한 생활 법</small>`;
+      $('hl-lf-meta').textContent = `예: ${l.title}`;
     }
     if (h.pledges) {
       const p = h.pledges;
