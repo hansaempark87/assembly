@@ -856,6 +856,195 @@ def life_data(vote_index):
                    'items': items}, fo, ensure_ascii=False, separators=(',', ':'))
 
 
+# ---------- household economy (내 살림 지표) ----------
+
+def _prev(t, cycle, years=1):
+    """the same period `years` earlier: 202610 -> 202510, 2026Q3 -> 2025Q3, 2026 -> 2025"""
+    if cycle == 'A':
+        return str(int(t) - years)
+    return f'{int(t[:4]) - years}{t[4:]}'
+
+
+def _yoy(d, cycle, years=1):
+    out = {}
+    for t, v in d.items():
+        p = d.get(_prev(t, cycle, years))
+        if p:
+            out[t] = round((v / p - 1) * 100, 1)
+    return out
+
+
+def _series(raw, *codes):
+    """time -> value for rows whose item codes match `codes` (None matches anything)"""
+    out = {}
+    for r in raw.get('rows', []):
+        c = r[1:-1]
+        if all(want is None or (i < len(c) and c[i] == want) for i, want in enumerate(codes)):
+            out[r[0]] = r[-1]
+    return out
+
+
+def _pts(d, since=None):
+    return [[t, v] for t, v in sorted(d.items()) if since is None or t >= since]
+
+
+def _year_avg(d):
+    by = collections.defaultdict(list)
+    for t, v in d.items():
+        by[t[:4]].append(v)
+    return {y: sum(v) / len(v) for y, v in by.items() if len(v) in (4, 12)}
+
+
+ECON_LINKS = {  # section -> (poll keywords, life-law topics)
+    'income': (['경제', '살림', '소득', '생활형편', '경기'], ['세금·돈']),
+    'dist': (['양극화', '분배', '복지', '기본소득', '지원금'], ['복지·연금']),
+    'wage': (['최저임금', '임금', '노동'], ['일자리·노동']),
+    'jobs': (['일자리', '고용', '취업', '실업'], ['일자리·노동']),
+    'prices': (['물가', '생활비', '장바구니'], ['소비자·생활']),
+    'housing': (['부동산', '집값', '전세', '주택', '금리', '대출'], ['주거·부동산']),
+}
+
+
+def econ_data():
+    """public/econ-data.json from data/source/econ (pipeline/econ.py): national figures next to
+    household ones, with year-on-year changes, plus related polls and daily-life laws."""
+    f = SRC / 'econ' / 'ecos.json'
+    path = APP / 'public' / 'econ-data.json'
+    if not f.exists():
+        with open(path, 'w', encoding='utf-8') as fo:
+            json.dump({'ready': False}, fo)
+        return
+    E = json.load(open(f, encoding='utf-8'))
+    g = lambda k: E.get(k, {})
+    names = lambda k: g(k).get('names', {})
+    out = {'ready': True}
+
+    # 1. the economy vs the household (quarterly, % on a year earlier)
+    gdp = _series(g('gdp_q'), '10211')
+    hh_real = _yoy(_series(g('hh'), '2', 'I36T', 'I36A'), 'Q')
+    hh_real_inc = _yoy(_series(g('hh'), '2', 'I36D', 'I36A'), 'Q')
+    na_rdi = _yoy(_series(g('gdp_q'), '7014'), 'Q')
+    cpi = _series(g('cpi'), '0')
+    cpi_q = {}
+    for t, v in cpi.items():
+        cpi_q.setdefault(f'{t[:4]}Q{(int(t[4:]) - 1) // 3 + 1}', []).append(v)
+    cpi_q = _yoy({t: sum(v) / len(v) for t, v in cpi_q.items() if len(v) == 3}, 'Q')
+    since = '2019Q1'
+    out['vs'] = {'gdp': _pts(gdp, since), 'hh_rdi': _pts(hh_real, since), 'hh_inc': _pts(hh_real_inc, since),
+                 'na_rdi': _pts(na_rdi, since), 'cpi': _pts(cpi_q, since)}
+
+    # 2. household income and spending, latest quarter, by source and by household type
+    def hh_row(kind, acct, grp='I36A'):
+        return _series(g('hh'), kind, acct, grp)
+    accts = [('I36D', '소득'), ('I36DA1', '근로소득'), ('I36DA2', '사업소득'), ('I36DA3', '재산소득'), ('I36DA4', '이전소득'),
+             ('I36T', '처분가능소득'), ('I36F', '소비지출'), ('I36S', '비소비지출')]
+    last_q = max(hh_row('1', 'I36D'), default=None)
+    if last_q:
+        p = _prev(last_q, 'Q')
+        rows = []
+        for code, label in accts:
+            nom, real = hh_row('1', code), hh_row('2', code)
+            rows.append({'label': label, 'won': nom.get(last_q), 'prev': nom.get(p),
+                         'nom': round((nom[last_q] / nom[p] - 1) * 100, 1) if nom.get(last_q) and nom.get(p) else None,
+                         'real': round((real[last_q] / real[p] - 1) * 100, 1) if real.get(last_q) and real.get(p) else None})
+        spend = []
+        for code in ['I36G', 'I36H', 'I36I', 'I36J', 'I36K', 'I36L', 'I36M', 'I36N', 'I36O', 'I36P', 'I36Q', 'I36R']:
+            d = hh_row('1', code)
+            if d.get(last_q) and d.get(p):
+                spend.append({'label': names('hh').get(code, code).split('.', 1)[-1], 'won': d[last_q],
+                              'chg': round((d[last_q] / d[p] - 1) * 100, 1)})
+        groups = {grp: _pts(_yoy(hh_row('2', 'I36T', grp), 'Q'), since) for grp in ('I36A', 'I36B', 'I36C')}
+        out['hh'] = {'q': last_q, 'rows': rows, 'spend': spend, 'groups': groups,
+                     'ratio': {k: hh_row('1', c).get(last_q) for k, c in (('surplus', 'I36V'), ('apc', 'I36W'))}}
+
+    # 3. distribution (yearly) and the labour share
+    dist = {}
+    for key, code in (('gini', '10'), ('p5', '20'), ('poverty', '90')):
+        dist[key] = {'market': _pts(_series(g('dist'), 'I38A', code)), 'disp': _pts(_series(g('dist'), 'I38B', code))}
+    quint = {q: _series(g('dist'), 'I38B', f'40{q}') for q in range(1, 6)}
+    ly = max(quint[1], default=None)
+    if ly:
+        dist['quint'] = {'year': ly, 'rows': [{'q': q, 'v': quint[q].get(ly), 'prev': quint[q].get(str(int(ly) - 1))} for q in range(1, 6)]}
+    dist['labour_share'] = _pts(_series(g('gdp_a'), '7010200'), '2000')
+    dist['comp_vs_surplus'] = {'comp': _pts(_series(g('gdp_q'), '60212'), '2015Q1'), 'surplus': _pts(_series(g('gdp_q'), '60213'), '2015Q1')}
+    out['dist'] = dist
+
+    # 4. minimum wage, wages and prices (yearly)
+    mw = {str(y): w for y, w in json.load(open(SRC / 'econ' / 'min-wage.json', encoding='utf-8'))['rows']}
+    cpi_y, wage_y = _year_avg(cpi), _year_avg(_series(g('wage'), 'A10001'))
+    nom_gdp = _series(g('gdp_a'), '50101')
+    years = sorted(y for y in mw if str(int(y) - 1) in mw)
+    out['wage'] = {'rows': [{'y': y, 'mw': mw[y], 'mw_chg': round((mw[y] / mw[str(int(y) - 1)] - 1) * 100, 1),
+                             'cpi': round((cpi_y[y] / cpi_y[str(int(y) - 1)] - 1) * 100, 1) if y in cpi_y and str(int(y) - 1) in cpi_y else None,
+                             'wage': round((wage_y[y] / wage_y[str(int(y) - 1)] - 1) * 100, 1) if y in wage_y and str(int(y) - 1) in wage_y else None,
+                             'gdp': nom_gdp.get(y)} for y in years]}
+
+    # 5. jobs (monthly)
+    jobs = lambda code, adj='I28A': _series(g('jobs'), code, adj)
+    lm = max(jobs('I61BA'), default=None)
+    if lm:
+        pm = _prev(lm, 'M')
+        change = lambda code: (round(jobs(code)[lm] - jobs(code)[pm]) if jobs(code).get(lm) is not None and jobs(code).get(pm) is not None else None)
+        status = [('I61BACBA', '상용 근로자'), ('I61BACBC', '임시 근로자'), ('I61BACBB', '일용 근로자'),
+                  ('I61BACAAA', '고용원 있는 자영업자'), ('I61BACAAB', '고용원 없는 자영업자'), ('I61BACAB', '무급 가족 종사자')]
+        inds = [('I61BAABB', '제조업'), ('I61BAABE', '건설업'), ('I61BAAEA', '도소매업'), ('I61BAAEC', '숙박·음식점업'), ('I61BAAEK', '보건·복지')]
+        out['jobs'] = {'m': lm, 'rate': _pts(jobs('I61E', 'I28B'), '201501'), 'unemp': _pts(jobs('I61BC', 'I28B'), '201501'),
+                       'employed': jobs('I61BA').get(lm), 'employed_chg': change('I61BA'),
+                       'status': [{'label': l, 'v': jobs(c).get(lm), 'chg': change(c)} for c, l in status],
+                       'inds': [{'label': l, 'v': jobs(c).get(lm), 'chg': change(c)} for c, l in inds]}
+
+    # 6. prices (monthly): headline, categories, a household basket
+    cm = max(cpi, default=None)
+    if cm:
+        basket = []
+        for code, name in names('cpi').items():
+            d = _series(g('cpi'), code)
+            if d.get(cm) and d.get(_prev(cm, 'M')):
+                basket.append({'code': code, 'label': name, 'cat': len(code) == 1 and code != '0',
+                               'y1': round((d[cm] / d[_prev(cm, 'M')] - 1) * 100, 1),
+                               'y5': round((d[cm] / d[_prev(cm, 'M', 5)] - 1) * 100, 1) if d.get(_prev(cm, 'M', 5)) else None})
+        out['prices'] = {'m': cm, 'cpi': _pts(_yoy(cpi, 'M'), '201601'), 'items': sorted(basket, key=lambda x: -x['y1'])}
+
+    # 7. housing, rates, debt
+    out['housing'] = {
+        'base': _pts(_series(g('base'), '0101000'), '201501'),
+        'mortgage': _pts(_series(g('loanrate'), 'BECBLA0302'), '201501'),
+        'credit_rate': _pts(_series(g('loanrate'), 'BECBLA03051'), '201501'),
+        'house': {k: _pts(_yoy(_series(g('house'), c), 'M'), '201501') for k, c in (('all', 'P63A'), ('seoul_apt', 'P63ACA'))},
+        'jeonse': {k: _pts(_yoy(_series(g('jeonse'), c), 'M'), '201501') for k, c in (('all', 'P64A'), ('seoul_apt', 'P64ACA'))},
+        'credit': _pts(_series(g('credit'), '1000000'), '2015Q1'),
+        'credit_yoy': _pts(_yoy(_series(g('credit'), '1000000'), 'Q'), '2016Q1'),
+        'delinq': _pts(_series(g('delinq'), 'MO3AB', 'AB'), '201501'),
+    }
+
+    # 8. how people feel (consumer sentiment)
+    csi = g('csi')
+    sm = max((r[0] for r in csi.get('rows', [])), default=None)
+    if sm:
+        groups = [c for c in names('csi') if c[:1] in '9ABCDEF' and c[1:].isdigit()]
+        out['mood'] = {'m': sm, 'csi': _pts(_series(csi, 'FME', '99988'), '201501'),
+                       'by': {idx: [{'code': c, 'label': names('csi')[c], 'v': _series(csi, idx, c).get(sm)} for c in groups]
+                              for idx in ('FMAA', 'FMBA', 'FMFA', 'FMFB')}}
+
+    # 9. trade
+    exp = _series(g('trade'), 'T002')
+    out['trade'] = {'exp': _pts({t: round(v / 1e5, 1) for t, v in exp.items()}, '201901'), 'exp_yoy': _pts(_yoy(exp, 'M'), '201901')}
+
+    # related polls and daily-life laws, per section
+    polls = json.load(open(APP / 'public' / 'poll-data.json', encoding='utf-8')).get('topics', []) if (APP / 'public' / 'poll-data.json').exists() else []
+    life = json.load(open(APP / 'public' / 'life-data.json', encoding='utf-8')).get('items', []) if (APP / 'public' / 'life-data.json').exists() else []
+    links = {}
+    for sec, (words, topics) in ECON_LINKS.items():
+        ps = [t for t in polls if any(w in t['title'] or w in t['question'] for w in words)][:3]
+        ls = [x for x in life if x['topic'] in topics and x['life'] == 2][:3]
+        links[sec] = {'polls': [{k: t[k] for k in ('date', 'title', 'results', 'url')} for t in ps],
+                      'laws': [{k: x[k] for k in ('no', 'date', 'title')} for x in ls]}
+    out['links'] = links
+    out['names'] = {'csi': names('csi')}
+    with open(path, 'w', encoding='utf-8') as fo:
+        json.dump(out, fo, ensure_ascii=False, separators=(',', ':'))
+
+
 # ---------- national audit (국정감사) ----------
 
 # committees renamed mid-term: compare under one name
@@ -1040,6 +1229,14 @@ def highlights():
             last = max(x['date'] for x in wide)
             wide = sorted((x for x in wide if x['date'] == last), key=lambda x: pref.index(x['topic']) if x['topic'] in pref else len(pref))
             out['life'] = {'total': len(d['items']), 'title': wide[0]['title'], 'date': wide[0]['date']}
+    ec = APP / 'public' / 'econ-data.json'
+    if ec.exists():
+        d = json.load(open(ec, encoding='utf-8'))
+        if d.get('ready') and d['vs']['hh_rdi'] and d['vs']['gdp']:
+            q, hh = d['vs']['hh_rdi'][-1]
+            gdp = dict(map(tuple, d['vs']['gdp'])).get(q)
+            if gdp is not None:
+                out['econ'] = {'q': q, 'hh': hh, 'gdp': gdp}
     au = APP / 'public' / 'audit.json'
     if au.exists():
         years = json.load(open(au, encoding='utf-8')).get('years') or {}
@@ -1079,6 +1276,7 @@ def main():
     audit_data(S, load_module(APP / 'lib' / 'score-run.js')['scores'])
     pledge_data(S, load_module(APP / 'lib' / 'score-run.js')['scores'])
     poll_data(S)
+    econ_data()
     highlights()
     import og
     og.build_all(recs, load_module(APP / 'lib' / 'score-run.js'), vote_index, APP / 'public' / 'vote-data', S.meta['data_as_of'])

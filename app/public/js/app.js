@@ -102,9 +102,10 @@
       $('hl-po-num').innerHTML = `${p.approve}%<small>대통령 직무 긍정</small>`;
       $('hl-po-meta').textContent = `부정 ${p.disapprove}%${delta} · ${(p.source || '').replace('한국', '')} ${md(p.date)} 조사`;
     }
-    if (h.audit) {
-      const a = h.audit;
-      $('hl-au-num').innerHTML = `${num(a.done)}<small>/ ${num(a.meetings)}건 회의록 공개</small>`;
+    if (h.econ) {
+      const e = h.econ, sg = (v) => `${v > 0 ? '+' : ''}${v}%`;
+      $('hl-ec-num').innerHTML = `${sg(e.hh)}<small>가구 실질 처분가능소득</small>`;
+      $('hl-ec-meta').textContent = `같은 기간 경제성장률 ${sg(e.gdp)} · ${e.q.slice(0, 4)}년 ${e.q.slice(5)}분기, 1년 전 대비`;
     }
   }
 
