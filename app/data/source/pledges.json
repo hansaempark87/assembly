@@ -27139,7 +27139,22 @@
   "name": "박홍근",
   "district": "서울 중랑구을",
   "party_2024": "더불어민주당",
-  "pledges": []
+  "pledges": [
+   {
+    "ord": 1,
+    "realm": "입법·정책",
+    "title": "말 보호법 제정 추진",
+    "body": "복지 사각지대에 놓인 말을 보호하기 위해 말 보호법을 제정하겠다는 공약으로, 동물권단체에 제안된 말 복지 공약이다.",
+    "from": "news",
+    "sources": [
+     {
+      "title": "\"복지 사각지대 말 보호법 제정해야\" 동물권단체 공약 제안",
+      "date": "2024-04-02",
+      "link": "http://www.jejusori.net/news/articleView.html?idxno=425468"
+     }
+    ]
+   }
+  ]
  },
  "S9U45255": {
   "huboid": "100152965",
