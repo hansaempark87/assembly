@@ -2436,11 +2436,32 @@
   "pdf": "https://record.assembly.go.kr/assembly/viewer/minutes/download/pdf.do?id=57490"
  },
  {
+  "id": "N054627",
+  "date": "2026-10-12",
+  "sess": "제439회",
+  "committee": "외교통일위원회",
+  "pdf": "https://record.assembly.go.kr/assembly/viewer/minutes/download/pdf.do?id=57478"
+ },
+ {
+  "id": "N054628",
+  "date": "2026-10-12",
+  "sess": "제439회",
+  "committee": "외교통일위원회",
+  "pdf": "https://record.assembly.go.kr/assembly/viewer/minutes/download/pdf.do?id=57491"
+ },
+ {
   "id": "N054547",
   "date": "2026-10-12",
   "sess": "제439회",
   "committee": "재정경제기획위원회",
   "pdf": "https://record.assembly.go.kr/assembly/viewer/minutes/download/pdf.do?id=57388"
+ },
+ {
+  "id": "N054589",
+  "date": "2026-10-12",
+  "sess": "제439회",
+  "committee": "정무위원회",
+  "pdf": "https://record.assembly.go.kr/assembly/viewer/minutes/download/pdf.do?id=57440"
  },
  {
   "id": "N054607",
@@ -2455,6 +2476,13 @@
   "sess": "제439회",
   "committee": "국방위원회",
   "pdf": "https://record.assembly.go.kr/assembly/viewer/minutes/download/pdf.do?id=57384"
+ },
+ {
+  "id": "N054672",
+  "date": "2026-10-13",
+  "sess": "제439회",
+  "committee": "국토교통위원회",
+  "pdf": "https://record.assembly.go.kr/assembly/viewer/minutes/download/pdf.do?id=57553"
  },
  {
   "id": "N054518",
@@ -2483,6 +2511,13 @@
   "sess": "제439회",
   "committee": "산업통상자원중소벤처기업위원회",
   "pdf": "https://record.assembly.go.kr/assembly/viewer/minutes/download/pdf.do?id=57436"
+ },
+ {
+  "id": "N054629",
+  "date": "2026-10-13",
+  "sess": "제439회",
+  "committee": "외교통일위원회",
+  "pdf": "https://record.assembly.go.kr/assembly/viewer/minutes/download/pdf.do?id=57479"
  },
  {
   "id": "N054550",
@@ -2520,6 +2555,27 @@
   "pdf": "https://record.assembly.go.kr/assembly/viewer/minutes/download/pdf.do?id=57532"
  },
  {
+  "id": "N054553",
+  "date": "2026-10-14",
+  "sess": "제439회",
+  "committee": "보건복지위원회",
+  "pdf": "https://record.assembly.go.kr/assembly/viewer/minutes/download/pdf.do?id=57414"
+ },
+ {
+  "id": "N054630",
+  "date": "2026-10-14",
+  "sess": "제439회",
+  "committee": "외교통일위원회",
+  "pdf": "https://record.assembly.go.kr/assembly/viewer/minutes/download/pdf.do?id=57480"
+ },
+ {
+  "id": "N054631",
+  "date": "2026-10-14",
+  "sess": "제439회",
+  "committee": "외교통일위원회",
+  "pdf": "https://record.assembly.go.kr/assembly/viewer/minutes/download/pdf.do?id=57492"
+ },
+ {
   "id": "N054689",
   "date": "2026-10-15",
   "sess": "제439회",
@@ -2548,6 +2604,27 @@
   "pdf": "https://record.assembly.go.kr/assembly/viewer/minutes/download/pdf.do?id=57399"
  },
  {
+  "id": "N054632",
+  "date": "2026-10-15",
+  "sess": "제439회",
+  "committee": "외교통일위원회",
+  "pdf": "https://record.assembly.go.kr/assembly/viewer/minutes/download/pdf.do?id=57493"
+ },
+ {
+  "id": "N054610",
+  "date": "2026-10-15",
+  "sess": "제439회",
+  "committee": "행정안전위원회",
+  "pdf": "https://record.assembly.go.kr/assembly/viewer/minutes/download/pdf.do?id=57457"
+ },
+ {
+  "id": "N054611",
+  "date": "2026-10-15",
+  "sess": "제439회",
+  "committee": "행정안전위원회",
+  "pdf": "https://record.assembly.go.kr/assembly/viewer/minutes/download/pdf.do?id=57458"
+ },
+ {
   "id": "N054530",
   "date": "2026-10-16",
   "sess": "제439회",
@@ -2569,6 +2646,20 @@
   "pdf": "https://record.assembly.go.kr/assembly/viewer/minutes/download/pdf.do?id=57514"
  },
  {
+  "id": "N054633",
+  "date": "2026-10-16",
+  "sess": "제439회",
+  "committee": "외교통일위원회",
+  "pdf": "https://record.assembly.go.kr/assembly/viewer/minutes/download/pdf.do?id=57481"
+ },
+ {
+  "id": "N054634",
+  "date": "2026-10-16",
+  "sess": "제439회",
+  "committee": "외교통일위원회",
+  "pdf": "https://record.assembly.go.kr/assembly/viewer/minutes/download/pdf.do?id=57482"
+ },
+ {
   "id": "N054572",
   "date": "2026-10-16",
   "sess": "제439회",
@@ -2581,6 +2672,20 @@
   "sess": "제439회",
   "committee": "재정경제기획위원회",
   "pdf": "https://record.assembly.go.kr/assembly/viewer/minutes/download/pdf.do?id=57429"
+ },
+ {
+  "id": "N054635",
+  "date": "2026-10-18",
+  "sess": "제439회",
+  "committee": "외교통일위원회",
+  "pdf": "https://record.assembly.go.kr/assembly/viewer/minutes/download/pdf.do?id=57483"
+ },
+ {
+  "id": "N054636",
+  "date": "2026-10-18",
+  "sess": "제439회",
+  "committee": "외교통일위원회",
+  "pdf": "https://record.assembly.go.kr/assembly/viewer/minutes/download/pdf.do?id=57484"
  },
  {
   "id": "N054690",
@@ -2646,6 +2751,20 @@
   "pdf": "https://record.assembly.go.kr/assembly/viewer/minutes/download/pdf.do?id=57517"
  },
  {
+  "id": "N054637",
+  "date": "2026-10-20",
+  "sess": "제439회",
+  "committee": "외교통일위원회",
+  "pdf": "https://record.assembly.go.kr/assembly/viewer/minutes/download/pdf.do?id=57494"
+ },
+ {
+  "id": "N054737",
+  "date": "2026-10-20",
+  "sess": "제439회",
+  "committee": "외교통일위원회",
+  "pdf": "https://record.assembly.go.kr/assembly/viewer/minutes/download/pdf.do?id=57675"
+ },
+ {
   "id": "N054574",
   "date": "2026-10-20",
   "sess": "제439회",
@@ -2700,6 +2819,13 @@
   "sess": "제439회",
   "committee": "국방위원회",
   "pdf": "https://record.assembly.go.kr/assembly/viewer/minutes/download/pdf.do?id=57394"
+ },
+ {
+  "id": "N054679",
+  "date": "2026-10-22",
+  "sess": "제439회",
+  "committee": "농림축산식품해양수산위원회",
+  "pdf": "https://record.assembly.go.kr/assembly/viewer/minutes/download/pdf.do?id=57538"
  },
  {
   "id": "N054585",

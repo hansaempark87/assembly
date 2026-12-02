@@ -3,7 +3,7 @@
   "max_bonus": 3.0,
   "min_bills": 5,
   "min_party": 3,
-  "p90_excess": 0.09783536985941402,
+  "p90_excess": 0.09699157445282836,
   "party_medians": {
    "더불어민주당": 0.03712035995500562,
    "조국혁신당": 0.30741733690795353,
@@ -11,7 +11,7 @@
    "진보당": 0.7846674182638106,
    "개혁신당": 0.7946428571428571
   },
-  "cutoff": "2026-11-30"
+  "cutoff": "2026-12-02"
  },
  "members": {
   "YS38221N": {
@@ -22,7 +22,7 @@
    "eligible": true,
    "party_median": 0.03712035995500562,
    "excess": 0.00547223263758697,
-   "bonus": 0.168
+   "bonus": 0.169
   },
   "6K79158C": {
    "cross": 220,
@@ -32,7 +32,7 @@
    "eligible": true,
    "party_median": 0.03712035995500562,
    "excess": 0.07506729940246505,
-   "bonus": 2.302
+   "bonus": 2.322
   },
   "H5476989": {
    "cross": 42,
@@ -62,7 +62,7 @@
    "eligible": true,
    "party_median": 0.03712035995500562,
    "excess": 0.03769260762604176,
-   "bonus": 1.156
+   "bonus": 1.166
   },
   "NUB4941Z": {
    "cross": 52,
@@ -72,7 +72,7 @@
    "eligible": true,
    "party_median": 0.03712035995500562,
    "excess": 0.003760143189648464,
-   "bonus": 0.115
+   "bonus": 0.116
   },
   "CCU1009B": {
    "cross": 14,
@@ -86,9 +86,9 @@
   },
   "CK143054": {
    "cross": 10,
-   "base": 1215,
-   "bills": 112,
-   "index": 0.00823045267489712,
+   "base": 1246,
+   "bills": 115,
+   "index": 0.008025682182985553,
    "eligible": true,
    "party_median": 0.03712035995500562,
    "excess": 0.0,
@@ -102,7 +102,7 @@
    "eligible": true,
    "party_median": 0.03712035995500562,
    "excess": 0.048099347102251375,
-   "bonus": 1.475
+   "bonus": 1.488
   },
   "D6U6678O": {
    "cross": 17,
@@ -122,7 +122,7 @@
    "eligible": true,
    "party_median": 0.03712035995500562,
    "excess": 0.039655071906798595,
-   "bonus": 1.216
+   "bonus": 1.227
   },
   "JC14718Q": {
    "cross": 57,
@@ -135,20 +135,20 @@
    "bonus": 0.0
   },
   "TKJ4800F": {
-   "cross": 66,
-   "base": 1602,
-   "bills": 156,
-   "index": 0.04119850187265917,
+   "cross": 69,
+   "base": 1630,
+   "bills": 159,
+   "index": 0.04233128834355828,
    "eligible": true,
    "party_median": 0.03712035995500562,
-   "excess": 0.004078141917653551,
-   "bonus": 0.125
+   "excess": 0.005210928388552659,
+   "bonus": 0.161
   },
   "2S73768V": {
    "cross": 57,
-   "base": 1562,
-   "bills": 123,
-   "index": 0.03649167733674776,
+   "base": 1570,
+   "bills": 124,
+   "index": 0.03630573248407643,
    "eligible": true,
    "party_median": 0.03712035995500562,
    "excess": 0.0,
@@ -162,7 +162,7 @@
    "eligible": true,
    "party_median": 0.03712035995500562,
    "excess": 0.010846271953232123,
-   "bonus": 0.333
+   "bonus": 0.335
   },
   "X639721U": {
    "cross": 114,
@@ -172,7 +172,7 @@
    "eligible": true,
    "party_median": 0.03712035995500562,
    "excess": 0.042433024553019505,
-   "bonus": 1.301
+   "bonus": 1.312
   },
   "1JI2689F": {
    "cross": 23,
@@ -222,7 +222,7 @@
    "eligible": true,
    "party_median": 0.03712035995500562,
    "excess": 0.011806678671603822,
-   "bonus": 0.362
+   "bonus": 0.365
   },
   "OFE45081": {
    "cross": 63,
@@ -232,7 +232,7 @@
    "eligible": true,
    "party_median": 0.03712035995500562,
    "excess": 0.04162964004499438,
-   "bonus": 1.277
+   "bonus": 1.288
   },
   "ZW43496R": {
    "cross": 35,
@@ -266,9 +266,9 @@
   },
   "8TU8443O": {
    "cross": 4,
-   "base": 1099,
-   "bills": 99,
-   "index": 0.003639672429481347,
+   "base": 1117,
+   "bills": 101,
+   "index": 0.0035810205908683975,
    "eligible": true,
    "party_median": 0.03712035995500562,
    "excess": 0.0,
@@ -305,14 +305,14 @@
    "bonus": 0.0
   },
   "3249208I": {
-   "cross": 97,
-   "base": 1484,
-   "bills": 142,
-   "index": 0.06536388140161725,
+   "cross": 98,
+   "base": 1493,
+   "bills": 143,
+   "index": 0.06563965170797052,
    "eligible": true,
    "party_median": 0.03712035995500562,
-   "excess": 0.02824352144661163,
-   "bonus": 0.866
+   "excess": 0.0285192917529649,
+   "bonus": 0.882
   },
   "CIZ8557P": {
    "cross": 48,
@@ -322,17 +322,17 @@
    "eligible": true,
    "party_median": 0.03712035995500562,
    "excess": 0.04874726079633605,
-   "bonus": 1.495
+   "bonus": 1.508
   },
   "NXB3178C": {
    "cross": 37,
-   "base": 907,
-   "bills": 74,
-   "index": 0.040793825799338476,
+   "base": 916,
+   "bills": 75,
+   "index": 0.04039301310043668,
    "eligible": true,
    "party_median": 0.03712035995500562,
-   "excess": 0.0036734658443328544,
-   "bonus": 0.113
+   "excess": 0.0032726531454310565,
+   "bonus": 0.101
   },
   "MDC3257K": {
    "cross": 58,
@@ -342,7 +342,7 @@
    "eligible": true,
    "party_median": 0.03712035995500562,
    "excess": 0.03547037846802316,
-   "bonus": 1.088
+   "bonus": 1.097
   },
   "6VC83722": {
    "cross": 33,
@@ -412,7 +412,7 @@
    "eligible": true,
    "party_median": 0.03712035995500562,
    "excess": 0.029646331717912602,
-   "bonus": 0.909
+   "bonus": 0.917
   },
   "3CC88975": {
    "cross": 14,
@@ -476,9 +476,9 @@
   },
   "43Q3892U": {
    "cross": 22,
-   "base": 1265,
-   "bills": 82,
-   "index": 0.017391304347826087,
+   "base": 1285,
+   "bills": 84,
+   "index": 0.017120622568093387,
    "eligible": true,
    "party_median": 0.03712035995500562,
    "excess": 0.0,
@@ -492,7 +492,7 @@
    "eligible": true,
    "party_median": 0.03712035995500562,
    "excess": 0.006715256483350543,
-   "bonus": 0.206
+   "bonus": 0.208
   },
   "7YC6702R": {
    "cross": 11,
@@ -512,7 +512,7 @@
    "eligible": true,
    "party_median": 0.03712035995500562,
    "excess": 0.023855249801091938,
-   "bonus": 0.731
+   "bonus": 0.738
   },
   "5KV96424": {
    "cross": 41,
@@ -522,7 +522,7 @@
    "eligible": true,
    "party_median": 0.03712035995500562,
    "excess": 0.004759108890755356,
-   "bonus": 0.146
+   "bonus": 0.147
   },
   "5762459L": {
    "cross": 32,
@@ -532,7 +532,7 @@
    "eligible": true,
    "party_median": 0.03712035995500562,
    "excess": 0.006715256483350543,
-   "bonus": 0.206
+   "bonus": 0.208
   },
   "DMP1439I": {
    "cross": 381,
@@ -552,7 +552,7 @@
    "eligible": true,
    "party_median": 0.03712035995500562,
    "excess": 0.01314419030954464,
-   "bonus": 0.403
+   "bonus": 0.407
   },
   "GRP3908I": {
    "cross": 61,
@@ -562,7 +562,7 @@
    "eligible": true,
    "party_median": 0.03712035995500562,
    "excess": 0.011993971768021756,
-   "bonus": 0.368
+   "bonus": 0.371
   },
   "T2T8225E": {
    "cross": 344,
@@ -592,7 +592,7 @@
    "eligible": true,
    "party_median": 0.03712035995500562,
    "excess": 0.024881411524179498,
-   "bonus": 0.763
+   "bonus": 0.77
   },
   "FOK3459D": {
    "cross": 25,
@@ -662,17 +662,17 @@
    "eligible": true,
    "party_median": 0.03712035995500562,
    "excess": 0.03355298450798826,
-   "bonus": 1.029
+   "bonus": 1.038
   },
   "W3U3344O": {
-   "cross": 40,
-   "base": 530,
-   "bills": 53,
-   "index": 0.07547169811320754,
+   "cross": 46,
+   "base": 569,
+   "bills": 55,
+   "index": 0.08084358523725835,
    "eligible": true,
    "party_median": 0.03712035995500562,
-   "excess": 0.03835133815820192,
-   "bonus": 1.176
+   "excess": 0.043723225282252726,
+   "bonus": 1.352
   },
   "8P37634C": {
    "cross": 46,
@@ -682,7 +682,7 @@
    "eligible": true,
    "party_median": 0.03712035995500562,
    "excess": 0.03332374417975702,
-   "bonus": 1.022
+   "bonus": 1.031
   },
   "OSV9142K": {
    "cross": 2,
@@ -702,7 +702,7 @@
    "eligible": true,
    "party_median": 0.03712035995500562,
    "excess": 0.05223325221229476,
-   "bonus": 1.602
+   "bonus": 1.616
   },
   "C7E79345": {
    "cross": 44,
@@ -712,7 +712,7 @@
    "eligible": true,
    "party_median": 0.03712035995500562,
    "excess": 0.009293142154699022,
-   "bonus": 0.285
+   "bonus": 0.287
   },
   "ZDR63255": {
    "cross": 64,
@@ -722,7 +722,7 @@
    "eligible": true,
    "party_median": 0.03712035995500562,
    "excess": 0.027007896558020425,
-   "bonus": 0.828
+   "bonus": 0.835
   },
   "RUZ25800": {
    "cross": 1,
@@ -762,7 +762,7 @@
    "eligible": true,
    "party_median": 0.03712035995500562,
    "excess": 0.0037387285730195244,
-   "bonus": 0.115
+   "bonus": 0.116
   },
   "D9I3309M": {
    "cross": 42,
@@ -772,7 +772,7 @@
    "eligible": true,
    "party_median": 0.03712035995500562,
    "excess": 0.012939234800655883,
-   "bonus": 0.397
+   "bonus": 0.4
   },
   "A494529E": {
    "cross": 6,
@@ -842,7 +842,7 @@
    "eligible": true,
    "party_median": 0.03712035995500562,
    "excess": 0.03066206682323705,
-   "bonus": 0.94
+   "bonus": 0.948
   },
   "2NV6751W": {
    "cross": 61,
@@ -852,7 +852,7 @@
    "eligible": true,
    "party_median": 0.03712035995500562,
    "excess": 0.03397521114056547,
-   "bonus": 1.042
+   "bonus": 1.051
   },
   "WCD5518S": {
    "cross": 77,
@@ -862,7 +862,7 @@
    "eligible": true,
    "party_median": 0.03712035995500562,
    "excess": 0.05200001041536474,
-   "bonus": 1.595
+   "bonus": 1.608
   },
   "KNP22261": {
    "cross": 93,
@@ -902,7 +902,7 @@
    "eligible": true,
    "party_median": 0.03712035995500562,
    "excess": 0.009698367535990779,
-   "bonus": 0.297
+   "bonus": 0.3
   },
   "9LD2641Q": {
    "cross": 59,
@@ -912,7 +912,7 @@
    "eligible": true,
    "party_median": 0.03712035995500562,
    "excess": 0.0106529193972211,
-   "bonus": 0.327
+   "bonus": 0.33
   },
   "XEF29171": {
    "cross": 19,
@@ -926,13 +926,13 @@
   },
   "FH777496": {
    "cross": 68,
-   "base": 1097,
-   "bills": 110,
-   "index": 0.06198723792160438,
+   "base": 1105,
+   "bills": 111,
+   "index": 0.06153846153846154,
    "eligible": true,
    "party_median": 0.03712035995500562,
-   "excess": 0.024866877966598755,
-   "bonus": 0.763
+   "excess": 0.02441810158345592,
+   "bonus": 0.755
   },
   "W8L9421K": {
    "cross": 4,
@@ -952,7 +952,7 @@
    "eligible": true,
    "party_median": 0.03712035995500562,
    "excess": 0.0405193915977894,
-   "bonus": 1.242
+   "bonus": 1.253
   },
   "RJH6314D": {
    "cross": 33,
@@ -962,7 +962,7 @@
    "eligible": true,
    "party_median": 0.03712035995500562,
    "excess": 0.00397553045595328,
-   "bonus": 0.122
+   "bonus": 0.123
   },
   "FYI20317": {
    "cross": 33,
@@ -972,7 +972,7 @@
    "eligible": true,
    "party_median": 0.03712035995500562,
    "excess": 0.01806358653328869,
-   "bonus": 0.554
+   "bonus": 0.559
   },
   "GX38539O": {
    "cross": 1,
@@ -986,9 +986,9 @@
   },
   "HVV5250J": {
    "cross": 28,
-   "base": 911,
-   "bills": 69,
-   "index": 0.030735455543358946,
+   "base": 922,
+   "bills": 70,
+   "index": 0.03036876355748373,
    "eligible": true,
    "party_median": 0.03712035995500562,
    "excess": 0.0,
@@ -1002,7 +1002,7 @@
    "eligible": true,
    "party_median": 0.03712035995500562,
    "excess": 0.09267315036947815,
-   "bonus": 2.842
+   "bonus": 2.866
   },
   "OIA3741M": {
    "cross": 16,
@@ -1012,7 +1012,7 @@
    "eligible": true,
    "party_median": 0.03712035995500562,
    "excess": 0.010357384852116042,
-   "bonus": 0.318
+   "bonus": 0.32
   },
   "NX534083": {
    "cross": 0,
@@ -1042,7 +1042,7 @@
    "eligible": true,
    "party_median": 0.03712035995500562,
    "excess": 0.02047126308164359,
-   "bonus": 0.628
+   "bonus": 0.633
   },
   "8O34202I": {
    "cross": 34,
@@ -1052,7 +1052,7 @@
    "eligible": true,
    "party_median": 0.03712035995500562,
    "excess": 0.021098818127186156,
-   "bonus": 0.647
+   "bonus": 0.653
   },
   "4019850M": {
    "cross": 54,
@@ -1062,7 +1062,7 @@
    "eligible": true,
    "party_median": 0.03712035995500562,
    "excess": 0.009351240733462537,
-   "bonus": 0.287
+   "bonus": 0.289
   },
   "TJW93720": {
    "cross": 42,
@@ -1072,7 +1072,7 @@
    "eligible": true,
    "party_median": 0.03712035995500562,
    "excess": 0.005868381089006662,
-   "bonus": 0.18
+   "bonus": 0.182
   },
   "NPD75153": {
    "cross": 482,
@@ -1082,7 +1082,7 @@
    "eligible": true,
    "party_median": 0.30741733690795353,
    "excess": 0.042873360766465085,
-   "bonus": 1.315
+   "bonus": 1.326
   },
   "1A82234K": {
    "cross": 177,
@@ -1092,7 +1092,7 @@
    "eligible": true,
    "party_median": 0.30741733690795353,
    "excess": 0.03231394908053015,
-   "bonus": 0.991
+   "bonus": 0.999
   },
   "CNZ51556": {
    "cross": 179,
@@ -1122,7 +1122,7 @@
    "eligible": true,
    "party_median": 0.011627906976744186,
    "excess": 0.011413567677633695,
-   "bonus": 0.35
+   "bonus": 0.353
   },
   "04T3751T": {
    "cross": 108,
@@ -1132,7 +1132,7 @@
    "eligible": true,
    "party_median": 0.03712035995500562,
    "excess": 0.05104290535111683,
-   "bonus": 1.565
+   "bonus": 1.579
   },
   "M7O7878U": {
    "cross": 37,
@@ -1142,7 +1142,7 @@
    "eligible": true,
    "party_median": 0.03712035995500562,
    "excess": 0.009715083082969062,
-   "bonus": 0.298
+   "bonus": 0.3
   },
   "FU53642G": {
    "cross": 20,
@@ -1182,7 +1182,7 @@
    "eligible": true,
    "party_median": 0.03712035995500562,
    "excess": 0.02885902148829335,
-   "bonus": 0.885
+   "bonus": 0.893
   },
   "88O1334C": {
    "cross": 18,
@@ -1192,13 +1192,13 @@
    "eligible": true,
    "party_median": 0.03712035995500562,
    "excess": 0.022482289051616894,
-   "bonus": 0.689
+   "bonus": 0.695
   },
   "I7R13867": {
    "cross": 15,
-   "base": 525,
-   "bills": 53,
-   "index": 0.02857142857142857,
+   "base": 534,
+   "bills": 54,
+   "index": 0.028089887640449437,
    "eligible": true,
    "party_median": 0.03712035995500562,
    "excess": 0.0,
@@ -1222,7 +1222,7 @@
    "eligible": true,
    "party_median": 0.03712035995500562,
    "excess": 0.02527132115417982,
-   "bonus": 0.775
+   "bonus": 0.782
   },
   "6AU2417B": {
    "cross": 72,
@@ -1232,7 +1232,7 @@
    "eligible": true,
    "party_median": 0.03712035995500562,
    "excess": 0.047785300422352864,
-   "bonus": 1.465
+   "bonus": 1.478
   },
   "WTR5885Y": {
    "cross": 9,
@@ -1296,9 +1296,9 @@
   },
   "JNL7001A": {
    "cross": 2,
-   "base": 1858,
-   "bills": 199,
-   "index": 0.001076426264800861,
+   "base": 1912,
+   "bills": 205,
+   "index": 0.0010460251046025104,
    "eligible": true,
    "party_median": 0.011627906976744186,
    "excess": 0.0,
@@ -1312,17 +1312,17 @@
    "eligible": true,
    "party_median": 0.011627906976744186,
    "excess": 0.01276233692569484,
-   "bonus": 0.391
+   "bonus": 0.395
   },
   "FU87526G": {
    "cross": 24,
-   "base": 710,
-   "bills": 64,
-   "index": 0.03380281690140845,
+   "base": 719,
+   "bills": 65,
+   "index": 0.03337969401947149,
    "eligible": true,
    "party_median": 0.011627906976744186,
-   "excess": 0.02217490992466426,
-   "bonus": 0.68
+   "excess": 0.021751787042727302,
+   "bonus": 0.673
   },
   "0YT3774N": {
    "cross": 338,
@@ -1346,13 +1346,13 @@
   },
   "HSW1214Q": {
    "cross": 48,
-   "base": 1293,
-   "bills": 119,
-   "index": 0.037122969837587005,
+   "base": 1302,
+   "bills": 120,
+   "index": 0.03686635944700461,
    "eligible": true,
    "party_median": 0.011627906976744186,
-   "excess": 0.02549506286084282,
-   "bonus": 0.782
+   "excess": 0.025238452470260422,
+   "bonus": 0.781
   },
   "ROS6754L": {
    "cross": 0,
@@ -1372,7 +1372,7 @@
    "eligible": true,
    "party_median": 0.03712035995500562,
    "excess": 0.004906834111743454,
-   "bonus": 0.15
+   "bonus": 0.152
   },
   "J1G57517": {
    "cross": 10,
@@ -1412,13 +1412,13 @@
    "eligible": true,
    "party_median": 0.03712035995500562,
    "excess": 0.039802716968071306,
-   "bonus": 1.221
+   "bonus": 1.231
   },
   "LCZ1711I": {
    "cross": 3,
-   "base": 1514,
-   "bills": 146,
-   "index": 0.0019815059445178335,
+   "base": 1556,
+   "bills": 150,
+   "index": 0.0019280205655526992,
    "eligible": true,
    "party_median": 0.011627906976744186,
    "excess": 0.0,
@@ -1442,7 +1442,7 @@
    "eligible": true,
    "party_median": 0.03712035995500562,
    "excess": 0.008526301076270795,
-   "bonus": 0.261
+   "bonus": 0.264
   },
   "5K93695T": {
    "cross": 16,
@@ -1452,7 +1452,7 @@
    "eligible": true,
    "party_median": 0.011627906976744186,
    "excess": 0.006741783034736871,
-   "bonus": 0.207
+   "bonus": 0.209
   },
   "2KM3589W": {
    "cross": 268,
@@ -1512,7 +1512,7 @@
    "eligible": true,
    "party_median": 0.03712035995500562,
    "excess": 0.08124079330751334,
-   "bonus": 2.491
+   "bonus": 2.513
   },
   "2385336L": {
    "cross": 7,
@@ -1532,7 +1532,7 @@
    "eligible": true,
    "party_median": 0.011627906976744186,
    "excess": 0.0026578073089700994,
-   "bonus": 0.081
+   "bonus": 0.082
   },
   "ME83002L": {
    "cross": 0,
@@ -1546,13 +1546,13 @@
   },
   "1Y73132H": {
    "cross": 43,
-   "base": 1734,
-   "bills": 127,
-   "index": 0.024798154555940023,
+   "base": 1791,
+   "bills": 133,
+   "index": 0.02400893355667225,
    "eligible": true,
    "party_median": 0.011627906976744186,
-   "excess": 0.013170247579195837,
-   "bonus": 0.404
+   "excess": 0.012381026579928064,
+   "bonus": 0.383
   },
   "WMT66995": {
    "cross": 6,
@@ -1562,7 +1562,7 @@
    "eligible": true,
    "party_median": 0.03712035995500562,
    "excess": 0.020571947737302074,
-   "bonus": 0.631
+   "bonus": 0.636
   },
   "GP21946O": {
    "cross": 2,
@@ -1592,13 +1592,13 @@
    "eligible": true,
    "party_median": 0.011627906976744186,
    "excess": 0.03414674091057976,
-   "bonus": 1.047
+   "bonus": 1.056
   },
   "80C5885Z": {
-   "cross": 134,
-   "base": 658,
-   "bills": 56,
-   "index": 0.20364741641337386,
+   "cross": 135,
+   "base": 667,
+   "bills": 57,
+   "index": 0.20239880059970014,
    "eligible": true,
    "party_median": 0.30741733690795353,
    "excess": 0.0,
@@ -1612,7 +1612,7 @@
    "eligible": true,
    "party_median": 0.011627906976744186,
    "excess": 0.057708030523255814,
-   "bonus": 1.77
+   "bonus": 1.785
   },
   "LYY5513O": {
    "cross": 197,
@@ -1646,22 +1646,22 @@
   },
   "8348421R": {
    "cross": 155,
-   "base": 1416,
-   "bills": 138,
-   "index": 0.1094632768361582,
+   "base": 1427,
+   "bills": 139,
+   "index": 0.10861948142957253,
    "eligible": true,
    "party_median": 0.011627906976744186,
-   "excess": 0.09783536985941402,
+   "excess": 0.09699157445282836,
    "bonus": 3.0
   },
   "YN160848": {
-   "cross": 371,
-   "base": 745,
-   "bills": 68,
-   "index": 0.49798657718120803,
+   "cross": 385,
+   "base": 767,
+   "bills": 70,
+   "index": 0.5019556714471969,
    "eligible": true,
    "party_median": 0.30741733690795353,
-   "excess": 0.1905692402732545,
+   "excess": 0.19453833453924335,
    "bonus": 3.0
   },
   "HHB5652A": {
@@ -1672,7 +1672,7 @@
    "eligible": true,
    "party_median": 0.03712035995500562,
    "excess": 0.056986103923321374,
-   "bonus": 1.747
+   "bonus": 1.763
   },
   "UOS16250": {
    "cross": 94,
@@ -1682,7 +1682,7 @@
    "eligible": true,
    "party_median": 0.011627906976744186,
    "excess": 0.08649317861824538,
-   "bonus": 2.652
+   "bonus": 2.675
   },
   "QQP4727N": {
    "cross": 39,
@@ -1692,17 +1692,17 @@
    "eligible": true,
    "party_median": 0.011627906976744186,
    "excess": 0.03463543821898535,
-   "bonus": 1.062
+   "bonus": 1.071
   },
   "MQK9493H": {
    "cross": 30,
-   "base": 534,
-   "bills": 41,
-   "index": 0.056179775280898875,
+   "base": 546,
+   "bills": 42,
+   "index": 0.054945054945054944,
    "eligible": true,
    "party_median": 0.03712035995500562,
-   "excess": 0.019059415325893253,
-   "bonus": 0.584
+   "excess": 0.017824694990049322,
+   "bonus": 0.551
   },
   "W4X85128": {
    "cross": 13,
@@ -1712,7 +1712,7 @@
    "eligible": true,
    "party_median": 0.011627906976744186,
    "excess": 0.0030613585599789783,
-   "bonus": 0.094
+   "bonus": 0.095
   },
   "RAJ1024Z": {
    "cross": 41,
@@ -1722,7 +1722,7 @@
    "eligible": true,
    "party_median": 0.011627906976744186,
    "excess": 0.02111969685712163,
-   "bonus": 0.648
+   "bonus": 0.653
   },
   "1SR94244": {
    "cross": 1,
@@ -1752,7 +1752,7 @@
    "eligible": true,
    "party_median": 0.011627906976744186,
    "excess": 0.0362375522729324,
-   "bonus": 1.111
+   "bonus": 1.121
   },
   "1S05899F": {
    "cross": 6,
@@ -1792,27 +1792,27 @@
    "eligible": true,
    "party_median": 0.011627906976744186,
    "excess": 0.019622093023255814,
-   "bonus": 0.602
+   "bonus": 0.607
   },
   "E1J8836Y": {
    "cross": 143,
-   "base": 1390,
-   "bills": 96,
-   "index": 0.10287769784172662,
+   "base": 1399,
+   "bills": 97,
+   "index": 0.10221586847748391,
    "eligible": true,
    "party_median": 0.011627906976744186,
-   "excess": 0.09124979086498244,
-   "bonus": 2.798
+   "excess": 0.09058796150073972,
+   "bonus": 2.802
   },
   "6I88973D": {
    "cross": 35,
-   "base": 406,
-   "bills": 34,
-   "index": 0.08620689655172414,
+   "base": 417,
+   "bills": 35,
+   "index": 0.08393285371702638,
    "eligible": true,
    "party_median": 0.03712035995500562,
-   "excess": 0.04908653659671852,
-   "bonus": 1.505
+   "excess": 0.04681249376202076,
+   "bonus": 1.448
   },
   "BCQ55105": {
    "cross": 7,
@@ -1832,7 +1832,7 @@
    "eligible": true,
    "party_median": 0.011627906976744186,
    "excess": 0.019567933577848536,
-   "bonus": 0.6
+   "bonus": 0.605
   },
   "L2I9861C": {
    "cross": 0,
@@ -1862,7 +1862,7 @@
    "eligible": true,
    "party_median": 0.03712035995500562,
    "excess": 0.056896734062088394,
-   "bonus": 1.745
+   "bonus": 1.76
   },
   "VZA76236": {
    "cross": 13,
@@ -1872,7 +1872,7 @@
    "eligible": true,
    "party_median": 0.03712035995500562,
    "excess": 0.005502590864666507,
-   "bonus": 0.169
+   "bonus": 0.17
   },
   "S9U45255": {
    "cross": 16,
@@ -1882,7 +1882,7 @@
    "eligible": true,
    "party_median": 0.011627906976744186,
    "excess": 0.024489474513097798,
-   "bonus": 0.751
+   "bonus": 0.757
   },
   "WJG74792": {
    "cross": 9,
@@ -1912,7 +1912,7 @@
    "eligible": true,
    "party_median": 0.011627906976744186,
    "excess": 0.006732748760960732,
-   "bonus": 0.206
+   "bonus": 0.208
   },
   "EVH1507C": {
    "cross": 21,
@@ -1922,7 +1922,7 @@
    "eligible": true,
    "party_median": 0.011627906976744186,
    "excess": 0.0070886705633627645,
-   "bonus": 0.217
+   "bonus": 0.219
   },
   "TCP9838Y": {
    "cross": 4,
@@ -1942,7 +1942,7 @@
    "eligible": true,
    "party_median": 0.03712035995500562,
    "excess": 0.014859838064796356,
-   "bonus": 0.456
+   "bonus": 0.46
   },
   "8L52480G": {
    "cross": 74,
@@ -1952,7 +1952,7 @@
    "eligible": true,
    "party_median": 0.011627906976744186,
    "excess": 0.09469393210371557,
-   "bonus": 2.904
+   "bonus": 2.929
   },
   "9VR65006": {
    "cross": 29,
@@ -1962,7 +1962,7 @@
    "eligible": true,
    "party_median": 0.011627906976744186,
    "excess": 0.025599307400662748,
-   "bonus": 0.785
+   "bonus": 0.792
   },
   "ZRF3039U": {
    "cross": 24,
@@ -1972,7 +1972,7 @@
    "eligible": true,
    "party_median": 0.011627906976744186,
    "excess": 0.026048702128436345,
-   "bonus": 0.799
+   "bonus": 0.806
   },
   "25G2571T": {
    "cross": 42,
@@ -1982,7 +1982,7 @@
    "eligible": true,
    "party_median": 0.03712035995500562,
    "excess": 0.003895265044994378,
-   "bonus": 0.119
+   "bonus": 0.12
   },
   "7XY7109I": {
    "cross": 9,
@@ -1992,7 +1992,7 @@
    "eligible": true,
    "party_median": 0.011627906976744186,
    "excess": 0.0029588029098036265,
-   "bonus": 0.091
+   "bonus": 0.092
   },
   "TQP7167T": {
    "cross": 37,
@@ -2002,7 +2002,7 @@
    "eligible": true,
    "party_median": 0.011627906976744186,
    "excess": 0.04843702808819088,
-   "bonus": 1.485
+   "bonus": 1.498
   },
   "3LP22204": {
    "cross": 33,
@@ -2012,7 +2012,7 @@
    "eligible": true,
    "party_median": 0.03712035995500562,
    "excess": 0.03944576533501758,
-   "bonus": 1.21
+   "bonus": 1.22
   },
   "MNZ4401T": {
    "cross": 15,
@@ -2052,7 +2052,7 @@
    "eligible": true,
    "party_median": 0.011627906976744186,
    "excess": 0.036583601576910554,
-   "bonus": 1.122
+   "bonus": 1.132
   },
   "N4R2421C": {
    "cross": 0,
@@ -2092,7 +2092,7 @@
    "eligible": true,
    "party_median": 0.03712035995500562,
    "excess": 0.06481285621371143,
-   "bonus": 1.987
+   "bonus": 2.005
   },
   "RMC1840P": {
    "cross": 10,
@@ -2102,7 +2102,7 @@
    "eligible": true,
    "party_median": 0.011627906976744186,
    "excess": 0.007639915759286641,
-   "bonus": 0.234
+   "bonus": 0.236
   },
   "REG96285": {
    "cross": 31,
@@ -2112,7 +2112,7 @@
    "eligible": true,
    "party_median": 0.011627906976744186,
    "excess": 0.020396886411685564,
-   "bonus": 0.625
+   "bonus": 0.631
   },
   "WI719547": {
    "cross": 250,
@@ -2132,7 +2132,7 @@
    "eligible": true,
    "party_median": 0.011627906976744186,
    "excess": 0.05684907059114248,
-   "bonus": 1.743
+   "bonus": 1.758
   },
   "CGW7415Z": {
    "cross": 1,
@@ -2192,17 +2192,17 @@
    "eligible": true,
    "party_median": 0.011627906976744186,
    "excess": 0.003159523707174483,
-   "bonus": 0.097
+   "bonus": 0.098
   },
   "7469929V": {
    "cross": 17,
-   "base": 1090,
-   "bills": 98,
-   "index": 0.015596330275229359,
+   "base": 1150,
+   "bills": 103,
+   "index": 0.014782608695652174,
    "eligible": true,
    "party_median": 0.011627906976744186,
-   "excess": 0.003968423298485173,
-   "bonus": 0.122
+   "excess": 0.003154701718907988,
+   "bonus": 0.098
   },
   "CNW5754J": {
    "cross": 42,
@@ -2212,7 +2212,7 @@
    "eligible": true,
    "party_median": 0.011627906976744186,
    "excess": 0.05767902371632513,
-   "bonus": 1.769
+   "bonus": 1.784
   },
   "DAY6557K": {
    "cross": 59,
@@ -2222,7 +2222,7 @@
    "eligible": true,
    "party_median": 0.011627906976744186,
    "excess": 0.07817422392127713,
-   "bonus": 2.397
+   "bonus": 2.418
   },
   "WXJ8352N": {
    "cross": 28,
@@ -2232,7 +2232,7 @@
    "eligible": true,
    "party_median": 0.011627906976744186,
    "excess": 0.0293677006367258,
-   "bonus": 0.901
+   "bonus": 0.908
   },
   "HRG9655C": {
    "cross": 4,
@@ -2252,7 +2252,7 @@
    "eligible": true,
    "party_median": 0.30741733690795353,
    "excess": 0.09258266309204649,
-   "bonus": 2.839
+   "bonus": 2.864
   },
   "MR210505": {
    "cross": 0,
@@ -2292,7 +2292,7 @@
    "eligible": true,
    "party_median": 0.011627906976744186,
    "excess": 0.026298768118072503,
-   "bonus": 0.806
+   "bonus": 0.813
   },
   "IN328264": {
    "cross": 23,
@@ -2312,7 +2312,7 @@
    "eligible": true,
    "party_median": 0.011627906976744186,
    "excess": 0.07479184610967557,
-   "bonus": 2.293
+   "bonus": 2.313
   },
   "8SV6917G": {
    "cross": 25,
@@ -2322,7 +2322,7 @@
    "eligible": true,
    "party_median": 0.011627906976744186,
    "excess": 0.030248139924428347,
-   "bonus": 0.928
+   "bonus": 0.936
   },
   "9901388T": {
    "cross": 1,
@@ -2362,7 +2362,7 @@
    "eligible": true,
    "party_median": 0.011627906976744186,
    "excess": 0.0810238502117542,
-   "bonus": 2.484
+   "bonus": 2.506
   },
   "JQA21112": {
    "cross": 76,
@@ -2392,7 +2392,7 @@
    "eligible": true,
    "party_median": 0.03712035995500562,
    "excess": 0.005634984463046631,
-   "bonus": 0.173
+   "bonus": 0.174
   },
   "X7I4680R": {
    "cross": 21,
@@ -2402,7 +2402,7 @@
    "eligible": true,
    "party_median": 0.011627906976744186,
    "excess": 0.01589502880307233,
-   "bonus": 0.487
+   "bonus": 0.492
   },
   "S824682L": {
    "cross": 18,
@@ -2412,7 +2412,7 @@
    "eligible": true,
    "party_median": 0.03712035995500562,
    "excess": 0.011137012699149872,
-   "bonus": 0.342
+   "bonus": 0.344
   },
   "0VU8517U": {
    "cross": 38,
@@ -2422,7 +2422,7 @@
    "eligible": true,
    "party_median": 0.03712035995500562,
    "excess": 0.024268977686351403,
-   "bonus": 0.744
+   "bonus": 0.751
   },
   "JZV5283U": {
    "cross": 6,
@@ -2432,7 +2432,7 @@
    "eligible": true,
    "party_median": 0.011627906976744186,
    "excess": 0.019460175924810218,
-   "bonus": 0.597
+   "bonus": 0.602
   },
   "8BF5855P": {
    "cross": 33,
@@ -2442,7 +2442,7 @@
    "eligible": true,
    "party_median": 0.03712035995500562,
    "excess": 0.03309240600244119,
-   "bonus": 1.015
+   "bonus": 1.024
   },
   "RC885085": {
    "cross": 1,
@@ -2466,8 +2466,8 @@
   },
   "MU69217P": {
    "cross": 0,
-   "base": 608,
-   "bills": 48,
+   "base": 617,
+   "bills": 49,
    "index": 0.0,
    "eligible": true,
    "party_median": 0.011627906976744186,
@@ -2482,13 +2482,13 @@
    "eligible": true,
    "party_median": 0.011627906976744186,
    "excess": 0.01039852474131749,
-   "bonus": 0.319
+   "bonus": 0.322
   },
   "JZY9937U": {
-   "cross": 2,
-   "base": 226,
-   "bills": 23,
-   "index": 0.008849557522123894,
+   "cross": 4,
+   "base": 234,
+   "bills": 24,
+   "index": 0.017094017094017096,
    "eligible": true,
    "party_median": 0.03712035995500562,
    "excess": 0.0,
@@ -2516,9 +2516,9 @@
   },
   "JG77046J": {
    "cross": 2,
-   "base": 758,
-   "bills": 74,
-   "index": 0.002638522427440633,
+   "base": 768,
+   "bills": 75,
+   "index": 0.0026041666666666665,
    "eligible": true,
    "party_median": 0.03712035995500562,
    "excess": 0.0,
@@ -2532,7 +2532,7 @@
    "eligible": true,
    "party_median": 0.011627906976744186,
    "excess": 0.02935569958063286,
-   "bonus": 0.9
+   "bonus": 0.908
   },
   "M2Q9024I": {
    "cross": 16,
@@ -2562,7 +2562,7 @@
    "eligible": true,
    "party_median": 0.03712035995500562,
    "excess": 0.010956563121917458,
-   "bonus": 0.336
+   "bonus": 0.339
   },
   "42K7317Y": {
    "cross": 4,
@@ -2582,12 +2582,12 @@
    "eligible": true,
    "party_median": 0.011627906976744186,
    "excess": 0.025523795809633522,
-   "bonus": 0.783
+   "bonus": 0.789
   },
   "LG63087O": {
    "cross": 0,
-   "base": 399,
-   "bills": 33,
+   "base": 408,
+   "bills": 34,
    "index": 0.0,
    "eligible": true,
    "party_median": 0.011627906976744186,
@@ -2602,13 +2602,13 @@
    "eligible": true,
    "party_median": 0.011627906976744186,
    "excess": 0.004522833265516918,
-   "bonus": 0.139
+   "bonus": 0.14
   },
   "YOG1280B": {
    "cross": 5,
-   "base": 450,
-   "bills": 45,
-   "index": 0.011111111111111112,
+   "base": 459,
+   "bills": 46,
+   "index": 0.010893246187363835,
    "eligible": true,
    "party_median": 0.011627906976744186,
    "excess": 0.0,
@@ -2676,8 +2676,8 @@
   },
   "HE08888N": {
    "cross": 0,
-   "base": 454,
-   "bills": 46,
+   "base": 474,
+   "bills": 48,
    "index": 0.0,
    "eligible": true,
    "party_median": 0.011627906976744186,
@@ -2692,7 +2692,7 @@
    "eligible": true,
    "party_median": 0.011627906976744186,
    "excess": 0.011994140267350302,
-   "bonus": 0.368
+   "bonus": 0.371
   },
   "XSP20229": {
    "cross": 17,
@@ -2852,7 +2852,7 @@
    "eligible": true,
    "party_median": 0.03712035995500562,
    "excess": 0.034512877867343944,
-   "bonus": 1.058
+   "bonus": 1.068
   },
   "QHL3248U": {
    "cross": 2,
@@ -2892,12 +2892,12 @@
    "eligible": true,
    "party_median": 0.03712035995500562,
    "excess": 0.004764456798921082,
-   "bonus": 0.146
+   "bonus": 0.147
   },
   "7ZS19508": {
    "cross": 0,
-   "base": 65,
-   "bills": 7,
+   "base": 110,
+   "bills": 12,
    "index": 0.0,
    "eligible": true,
    "party_median": 0.011627906976744186,
