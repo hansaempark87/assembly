@@ -92,7 +92,7 @@ jobs:
 
       - name: Economy statistics (Bank of Korea ECOS)
         continue-on-error: true
-        timeout-minutes: 15
+        timeout-minutes: 25
         working-directory: app/pipeline
         env:
           ECOS_API_KEY: ${{ secrets.ECOS_API_KEY }}

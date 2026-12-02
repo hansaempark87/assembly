@@ -15,9 +15,12 @@
   const at = (pts, t) => { const p = (pts || []).find((x) => x[0] === t); return p ? p[1] : null; };
 
   // ---- line chart: several series over shared periods, negative values allowed ----
-  function lineChart(host, { series, unit = '%', zero = true, base = null }) {
+  function lineChart(host, { series: all, unit = '%', zero = true, base = null }) {
+    if (!host) return;
+    const series = all.filter((s) => s.pts && s.pts.length);
     const times = [...new Set(series.flatMap((s) => s.pts.map((p) => p[0])))].sort();
     if (!times.length) { host.innerHTML = '<p class="muted">자료가 아직 없습니다.</p>'; return; }
+    if (times.length === 1) times.unshift(times[0]);
     const vals = series.flatMap((s) => s.pts.map((p) => p[1]));
     let lo = Math.min(...vals, zero ? 0 : Infinity, base ?? Infinity), hi = Math.max(...vals, zero ? 0 : -Infinity, base ?? -Infinity);
     const pad = (hi - lo) * 0.08 || 1; lo -= pad; hi += pad;
@@ -119,9 +122,15 @@
       `<div class="ec-grid2"><div><h3 class="ec-h">지니계수 (0에 가까울수록 고르게 나뉨)</h3><div id="ch-gini"></div></div>
         <div><h3 class="ec-h">상대적 빈곤율</h3><div id="ch-pov"></div></div></div>
         ${Dd.quint ? `<h3 class="ec-h">소득 5분위별 평균 처분가능소득 (${Dd.quint.year}년, 1인 기준 균등화)</h3>${bars(Dd.quint.rows.map((x) => ({ label: `${x.q}분위${x.q === 1 ? ' (하위 20%)' : x.q === 5 ? ' (상위 20%)' : ''}`, v: x.prev ? Math.round((x.v / x.prev - 1) * 1000) / 10 : null, amt: x.v })), { sub: (x) => `${fx(x.amt, 0)}만원 · 전년 대비` })}` : ''}
+        ${Dd.dec ? `<h3 class="ec-h">소득 10분위별 처분가능소득 (${label(Dd.dec.q)}, 가구당 월평균, 명목, 1년 전 대비)</h3>${bars(Dd.dec.rows.map((x) => ({ label: `${x.d}분위${x.d === 1 ? ' (하위 10%)' : x.d === 10 ? ' (상위 10%)' : ''}`, v: x.disp_chg, amt: x.disp })), { sub: (x) => (x.amt ? `${fx((x.amt * Dd.dec.won) / 10000, 0)}만원` : '') })}` : ''}
+        ${Dd.quint_real ? `<h3 class="ec-h">소득 5분위별 실질 처분가능소득 (${label(Dd.quint_real.q)}, 물가 반영, 1년 전 대비)</h3>${bars(Dd.quint_real.rows.map((x) => ({ label: `${x.q}분위${x.q === 1 ? ' (하위 20%)' : x.q === 5 ? ' (상위 20%)' : ''}`, v: x.chg })))}` : ''}
+        ${Dd.wealth ? `<h3 class="ec-h">소득 5분위별 자산·부채 (${Dd.wealth.year}년, 가구 평균${Dd.wealth.unit ? `, ${esc(Dd.wealth.unit)}` : ''})</h3>
+          <div class="ec-table ec-t5"><div class="ec-tr ec-th"><span>분위</span><span>자산</span><span>부채</span><span>부채/자산</span><span>원리금 상환</span></div>
+          ${Dd.wealth.rows.map((x) => `<div class="ec-tr"><span>${x.q}분위</span><span class="num">${fx(x.assets, 0)}</span><span class="num">${fx(x.debt, 0)}</span><span class="num">${x.ratio === null ? '–' : `${fx(x.ratio)}%`}</span><span class="num">${fx(x.service, 0)}</span></div>`).join('')}</div>` : ''}
         <div class="ec-grid2"><div><h3 class="ec-h">피용자보수 비율 (노동 몫)</h3><div id="ch-share"></div></div>
-        <div><h3 class="ec-h">임금 총액 vs 기업 영업잉여 증가율</h3><div id="ch-cs"></div></div></div>${related(D, 'dist')}`,
-      '시장소득 = 일해서·재산으로 번 소득, 처분가능소득 = 여기서 세금을 내고 연금·복지 등을 받은 뒤의 소득입니다. 두 선의 차이가 세금과 복지로 줄어든 불평등입니다. 피용자보수 비율 = 나라 전체 소득 중 임금으로 나간 몫(피용자보수 ÷ 피용자보수와 영업잉여의 합)입니다. 출처: 국가데이터처 가계금융복지조사, 한국은행 국민계정.');
+        <div><h3 class="ec-h">임금 총액 vs 기업 영업잉여 증가율</h3><div id="ch-cs"></div></div></div>
+        ${Dd.multi_home ? `<h3 class="ec-h">집을 가진 가구 중 2채 이상 가진 가구 비율</h3><div id="ch-multi"></div>` : ''}${related(D, 'dist')}`,
+      '시장소득 = 일해서·재산으로 번 소득, 처분가능소득 = 여기서 세금을 내고 연금·복지 등을 받은 뒤의 소득입니다. 두 선의 차이가 세금과 복지로 줄어든 불평등입니다. 피용자보수 비율 = 나라 전체 소득 중 임금으로 나간 몫(피용자보수 ÷ 피용자보수와 영업잉여의 합)입니다. 10분위·5분위별 수치는 가계동향조사(1인 이상 가구), 자산·부채는 가계금융복지조사, 다주택 비율은 주택소유통계입니다. 출처: 국가데이터처(KOSIS), 한국은행 국민계정.');
     // 4. wages
     const Wr = D.wage.rows.slice(-10);
     html += card('wage', '최저임금·임금 vs 물가', '연간 변화율 · 최저임금은 그해 적용 시급',
@@ -132,9 +141,10 @@
     // 5. jobs
     if (J) {
       html += card('jobs', '일자리', `${label(J.m)} · 1년 전 같은 달과 비교한 사람 수 변화`,
-        `<div class="ec-grid2"><div><h3 class="ec-h">고용률 (15세 이상 중 일하는 사람)</h3><div id="ch-jobs"></div></div><div><h3 class="ec-h">실업률</h3><div id="ch-unemp"></div></div></div><div class="ec-grid2"><div><h3 class="ec-h">일하는 방식별 (천 명)</h3>${bars(J.status.map((x) => ({ label: x.label, v: x.chg, n: x.v })), { unit: '', fmt: (v) => `${sgn(v, '')}천`, sub: (x) => `${fx(x.n, 0)}천 명` })}</div>
+        `<div class="ec-grid2"><div><h3 class="ec-h">고용률 (15세 이상 중 일하는 사람)</h3><div id="ch-jobs"></div></div><div><h3 class="ec-h">실업률</h3><div id="ch-unemp"></div></div></div>
+        ${J.youth || J.nonreg ? `<div class="ec-grid2">${J.youth ? '<div><h3 class="ec-h">청년(15~29세) 고용률</h3><div id="ch-youth"></div></div><div><h3 class="ec-h">청년(15~29세) 실업률</h3><div id="ch-youth-u"></div></div>' : ''}${J.nonreg ? '<div><h3 class="ec-h">임금근로자 중 비정규직 비율</h3><div id="ch-nonreg"></div></div>' : ''}</div>` : ''}<div class="ec-grid2"><div><h3 class="ec-h">일하는 방식별 (천 명)</h3>${bars(J.status.map((x) => ({ label: x.label, v: x.chg, n: x.v })), { unit: '', fmt: (v) => `${sgn(v, '')}천`, sub: (x) => `${fx(x.n, 0)}천 명` })}</div>
         <div><h3 class="ec-h">업종별 (천 명)</h3>${bars(J.inds.map((x) => ({ label: x.label, v: x.chg, n: x.v })), { unit: '', fmt: (v) => `${sgn(v, '')}천`, sub: (x) => `${fx(x.n, 0)}천 명` })}</div></div>${related(D, 'jobs')}`,
-        '고용률·실업률은 계절 요인을 뺀 값, 사람 수 변화는 원래 값입니다. 상용 = 계약 1년 이상, 임시 = 1개월~1년, 일용 = 1개월 미만. 출처: 국가데이터처 경제활동인구조사.');
+        '고용률·실업률은 계절 요인을 뺀 값, 사람 수 변화는 원래 값입니다. 상용 = 계약 1년 이상, 임시 = 1개월~1년, 일용 = 1개월 미만. 비정규직 비율은 매년 8월 근로형태별 부가조사 기준입니다. 출처: 국가데이터처 경제활동인구조사.');
     }
     // 6. prices
     if (P) {
@@ -169,11 +179,17 @@
     lineChart($('ch-gini'), { zero: false, unit: '', series: [{ name: '시장소득', color: C.c, pts: Dd.gini.market }, { name: '처분가능소득', color: C.a, pts: Dd.gini.disp }] });
     lineChart($('ch-pov'), { zero: false, unit: '', series: [{ name: '시장소득', color: C.c, pts: Dd.poverty.market }, { name: '처분가능소득', color: C.a, pts: Dd.poverty.disp }] });
     lineChart($('ch-share'), { zero: false, series: [{ name: '피용자보수 비율', color: C.d, pts: Dd.labour_share }] });
+    if (Dd.multi_home) lineChart($('ch-multi'), { zero: false, series: [{ name: '다주택 가구 비율', color: C.e, pts: Dd.multi_home }] });
     lineChart($('ch-cs'), { series: [{ name: '피용자보수(임금 총액)', color: C.d, pts: Dd.comp_vs_surplus.comp }, { name: '총영업잉여', color: C.e, pts: Dd.comp_vs_surplus.surplus }] });
     lineChart($('ch-wage'), { series: [{ name: '최저임금 인상률', color: C.a, pts: Wr.map((x) => [x.y, x.mw_chg]) }, { name: '물가', color: C.c, pts: Wr.filter((x) => x.cpi !== null).map((x) => [x.y, x.cpi]) }, { name: '시간당 임금', color: C.d, pts: Wr.filter((x) => x.wage !== null).map((x) => [x.y, x.wage]) }] });
     if (J) {
       lineChart($('ch-jobs'), { zero: false, series: [{ name: '고용률', color: C.a, pts: J.rate }] });
       lineChart($('ch-unemp'), { zero: false, series: [{ name: '실업률', color: C.b, pts: J.unemp }] });
+      if (J.youth) {
+        lineChart($('ch-youth'), { zero: false, series: [{ name: '청년 고용률', color: C.a, pts: J.youth }] });
+        lineChart($('ch-youth-u'), { zero: false, series: [{ name: '청년 실업률', color: C.b, pts: J.youth_unemp }] });
+      }
+      if (J.nonreg) lineChart($('ch-nonreg'), { zero: false, series: [{ name: '비정규직 비율', color: C.e, pts: J.nonreg }] });
     }
     if (P) lineChart($('ch-cpi'), { series: [{ name: '소비자물가 상승률', color: C.a, pts: P.cpi }] });
     lineChart($('ch-rates'), { zero: false, series: [{ name: '기준금리', color: C.c, pts: Hs.base }, { name: '주택담보대출', color: C.a, pts: Hs.mortgage }, { name: '일반신용대출', color: C.b, pts: Hs.credit_rate }] });
@@ -206,5 +222,5 @@
   fetch('/econ-data.json').then((r) => (r.ok ? r.json() : Promise.reject(new Error(r.status)))).then((D) => {
     if (!D.ready) { $('ec-body').innerHTML = '<div class="card lf-empty">통계를 불러오는 중입니다. 곧 채워집니다.</div>'; return; }
     render(D);
-  }).catch(() => { $('ec-body').innerHTML = '<div class="card error">자료를 불러오지 못했습니다. 잠시 뒤 다시 시도해 주세요.</div>'; });
+  }).catch((e) => { console.error(e); $('ec-body').innerHTML = '<div class="card error">자료를 불러오지 못했습니다. 잠시 뒤 다시 시도해 주세요.</div>'; });
 })();

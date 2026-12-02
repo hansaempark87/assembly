@@ -1018,12 +1018,12 @@ def econ_data():
     }
 
     # 8. how people feel (consumer sentiment)
-    csi = g('csi')
-    sm = max((r[0] for r in csi.get('rows', [])), default=None)
+    by = g('csi_by')
+    sm = max((r[0] for r in by.get('rows', [])), default=None)
     if sm:
-        groups = [c for c in names('csi') if c[:1] in '9ABCDEF' and c[1:].isdigit()]
-        out['mood'] = {'m': sm, 'csi': _pts(_series(csi, 'FME', '99988'), '201501'),
-                       'by': {idx: [{'code': c, 'label': names('csi')[c], 'v': _series(csi, idx, c).get(sm)} for c in groups]
+        groups = [c for c in names('csi_by') if c[:1] in '9ABCDEF' and c[1:].isdigit()]
+        out['mood'] = {'m': sm, 'csi': _pts(_series(g('csi'), 'FME', '99988'), '201501'),
+                       'by': {idx: [{'code': c, 'label': names('csi_by')[c], 'v': _series(by, idx, c).get(sm)} for c in groups]
                               for idx in ('FMAA', 'FMBA', 'FMFA', 'FMFB')}}
 
     # 9. trade
@@ -1040,7 +1040,64 @@ def econ_data():
         links[sec] = {'polls': [{k: t[k] for k in ('date', 'title', 'results', 'url')} for t in ps],
                       'laws': [{k: x[k] for k in ('no', 'date', 'title')} for x in ls]}
     out['links'] = links
-    out['names'] = {'csi': names('csi')}
+
+    # Statistics Korea tables (pipeline/kosis.py): income deciles, real quintiles, youth jobs,
+    # non-regular work, multi-home owners, assets and debt by income quintile
+    kf = SRC / 'econ' / 'kosis.json'
+    K = json.load(open(kf, encoding='utf-8')) if kf.exists() else {}
+
+    def kp(t, cycle):
+        t = str(t)
+        if cycle == 'Q' and 'Q' not in t and len(t) == 6:
+            n = int(t[4:])
+            return f'{t[:4]}Q{n if n <= 4 else (n - 1) // 3 + 1}'
+        return t
+
+    def kser(name, itm=None, c1=None, c2=None):
+        tab = K.get(name) or {}
+        d = {}
+        for r in tab.get('rows', []):
+            if (itm is None or r['ITM_ID'] == itm) and (c1 is None or r['C1'] == c1) and (c2 is None or r['C2'] == c2):
+                try:
+                    d[kp(r['PRD_DE'], tab['cycle'])] = float(r['DT'])
+                except (TypeError, ValueError):
+                    pass
+        return d
+
+    chg = lambda d, t, cycle: (round((d[t] / d[_prev(t, cycle)] - 1) * 100, 1) if d.get(t) and d.get(_prev(t, cycle)) else None)
+    if K.get('dec'):
+        ditm = next((r['ITM_ID'] for r in K['dec']['rows'] if '전체' in (r.get('ITM_NM') or '')), None)
+        inc = {f'D{i:02d}': kser('dec', ditm, f'D{i:02d}', 'A') for i in range(1, 11)}
+        disp = {k: kser('dec', ditm, k, 'Y1') for k in inc}
+        lq = max(disp['D01'], default=None)
+        if lq:
+            unit = next((r.get('UNIT_NM') or '' for r in K['dec']['rows'] if r['C2'] == 'Y1'), '')
+            out['dist']['dec'] = {'q': lq, 'won': 1000 if '천' in unit else 1, 'rows': [{'d': i + 1, 'inc': inc[k].get(lq), 'disp': disp[k].get(lq),
+                                                     'inc_chg': chg(inc[k], lq, 'Q'), 'disp_chg': chg(disp[k], lq, 'Q'),
+                                                     'surplus': kser('dec', ditm, k, 'Y3').get(lq)}
+                                                    for i, k in enumerate(inc)]}
+    if K.get('quint_real'):
+        itm = next((r['ITM_ID'] for r in K['quint_real']['rows'] if '전체' in (r.get('ITM_NM') or '')), None)
+        qs = sorted({r['C1'] for r in K['quint_real']['rows'] if r['C1'] and r['C1'][-1] in '12345'})
+        disp = {q: kser('quint_real', itm, q, 'Y1') for q in qs}
+        lq = max((t for d in disp.values() for t in d), default=None)
+        if lq:
+            out['dist']['quint_real'] = {'q': lq, 'rows': [{'q': i + 1, 'disp': disp[q].get(lq), 'chg': chg(disp[q], lq, 'Q')} for i, q in enumerate(qs)]}
+    if K.get('wealth'):
+        ly = max((r['PRD_DE'] for r in K['wealth']['rows']), default=None)
+        get = lambda itm, q: kser('wealth', itm, 'A0100', q).get(ly)
+        wunit = next((r.get('UNIT_NM') or '' for r in K['wealth']['rows'] if r['ITM_ID'] == 'T01'), '')
+        out['dist']['wealth'] = {'year': ly, 'unit': wunit, 'rows': [{'q': i, 'assets': get('T01', f'B190{i}'), 'debt': get('T03', f'B190{i}'),
+                                                      'income': get('T05', f'B190{i}'), 'service': get('T06', f'B190{i}'),
+                                                      'ratio': get('T07', f'B190{i}')} for i in range(1, 6)]}
+    if K.get('homes'):
+        tot, one = kser('homes', 'T001', '000'), kser('homes', 'T001', '010')
+        out['dist']['multi_home'] = [[t, round((tot[t] - one[t]) / tot[t] * 100, 1)] for t in sorted(tot) if one.get(t)]
+    if K.get('youth') and out.get('jobs'):
+        out['jobs']['youth'] = _pts(kser('youth', 'T21', 'A.20', 'B.00'))
+        out['jobs']['youth_unemp'] = _pts(kser('youth', 'T22', 'A.20', 'B.00'))
+    if K.get('nonreg') and out.get('jobs'):
+        out['jobs']['nonreg'] = _pts(kser('nonreg', 'T001', '00'))
     with open(path, 'w', encoding='utf-8') as fo:
         json.dump(out, fo, ensure_ascii=False, separators=(',', ':'))
 
