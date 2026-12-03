@@ -1,0 +1,56 @@
+{
+ "checked": "2026-12-03T15:05:06",
+ "service": "TotalExpenditure5",
+ "years": {
+  "2018": {
+   "ok": false,
+   "why": "redirected to an error page",
+   "status": 200
+  },
+  "2019": {
+   "ok": false,
+   "why": "redirected to an error page",
+   "status": 200
+  },
+  "2020": {
+   "ok": false,
+   "why": "redirected to an error page",
+   "status": 200
+  },
+  "2021": {
+   "ok": false,
+   "why": "redirected to an error page",
+   "status": 200
+  },
+  "2022": {
+   "ok": false,
+   "why": "redirected to an error page",
+   "status": 200
+  },
+  "2023": {
+   "ok": false,
+   "why": "redirected to an error page",
+   "status": 200
+  },
+  "2024": {
+   "ok": false,
+   "why": "redirected to an error page",
+   "status": 200
+  },
+  "2025": {
+   "ok": false,
+   "why": "redirected to an error page",
+   "status": 200
+  },
+  "2026": {
+   "ok": false,
+   "why": "redirected to an error page",
+   "status": 200
+  },
+  "2027": {
+   "ok": false,
+   "why": "redirected to an error page",
+   "status": 200
+  }
+ }
+}
