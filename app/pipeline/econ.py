@@ -52,7 +52,9 @@ SERIES = {
     # bank loan delinquency (1 day+), monthly
     'delinq': ('901Y054', 'M', ['MO3AB', 'AB'], '2010-01'),
     # consumer sentiment, monthly, every index and group
-    'csi': ('511Y002', 'M', [''], '2015-01'),
+    'csi': ('511Y002', 'M', ['FME', '99988'], '2008-09'),
+    # every index and group, recent months only (the full table is too large for one run)
+    'csi_by': ('511Y002', 'M', [''], 'recent'),
     # exports and imports (customs), monthly
     'trade': ('901Y118', 'M', [''], '2015-01'),
 }
@@ -81,8 +83,6 @@ def keep(name, row, recent):
         return codes[0] in LOANRATE
     if name in ('house', 'jeonse'):
         return codes[0] in HOUSE
-    if name == 'csi':
-        return row[0] >= recent or (codes[0] == 'FME' and codes[1] == '99988')
     return True
 
 
@@ -131,6 +131,11 @@ def fetch(key, page, table, cycle, items, first, last):
         start += page
 
 
+def save(data):
+    with open(OUT, 'w', encoding='utf-8') as f:
+        json.dump(data, f, ensure_ascii=False, separators=(',', ':'))
+
+
 def main():
     key = os.environ.get('ECOS_API_KEY')
     sample = os.environ.get('ECOS_SAMPLE') == '1'
@@ -147,6 +152,8 @@ def main():
     m = today.month - CSI_RECENT
     recent = f'{today.year + (m - 1) // 12}{(m - 1) % 12 + 1:02d}'
     for name, (table, cycle, items, first) in SERIES.items():
+        if first == 'recent':
+            first = recent
         if sample:  # sample key: a short recent window only
             first = {'A': str(today.year - 3), 'Q': f'{today.year - 1}Q1', 'M': f'{today.year}-01'}[cycle]
         try:
@@ -177,8 +184,8 @@ def main():
         out[name] = {'table': table, 'cycle': cycle, 'title': raw[0]['STAT_NAME'] if raw else '', 'names': names,
                      'units': units, 'rows': rows}
         log(f'{name}: {len(rows)} rows')
-    with open(OUT, 'w', encoding='utf-8') as f:
-        json.dump(out, f, ensure_ascii=False, separators=(',', ':'))
+        save({**have, **out})
+    save({**have, **out})
     log(f'economy statistics: {len(out)} series')
 
 
