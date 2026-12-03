@@ -106,6 +106,14 @@ jobs:
           KOSIS_API_KEY: ${{ secrets.KOSIS_API_KEY }}
         run: python -u kosis.py
 
+      - name: National budget (Open Fiscal Data)
+        continue-on-error: true
+        timeout-minutes: 20
+        working-directory: app/pipeline
+        env:
+          OPENFISCAL_API_KEY: ${{ secrets.OPENFISCAL_API_KEY }}
+        run: python -u budget.py
+
       - name: Daily-life law cards
         continue-on-error: true
         timeout-minutes: 25
