@@ -1395,3 +1395,24 @@ details.ec-sec { scroll-margin-top: 70px; }
   .ec-cards .ec-big { font-size: 1.3rem; }
   .ec-two { font-size: 0.92rem; }
 }
+/* /budget */
+.bd-list { padding: 6px 4px; }
+.bd-row { border-bottom: 1px solid var(--border); }
+.bd-row:last-child { border-bottom: 0; }
+.bd-row > summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 28px minmax(90px, 1.2fr) 2fr 84px 60px; gap: 10px; align-items: center; padding: 12px 14px; }
+.bd-row > summary::-webkit-details-marker { display: none; }
+.bd-row > summary:hover .bd-name { color: var(--accent); }
+.bd-ic { font-size: 1.1rem; text-align: center; }
+.bd-name { font-weight: 600; font-size: 0.92rem; }
+.bd-bar { height: 12px; background: var(--surface-2); border-radius: 6px; position: relative; overflow: hidden; }
+.bd-bar i { position: absolute; left: 0; top: 0; bottom: 0; background: var(--accent); border-radius: 6px; }
+.bd-amt { text-align: right; font-weight: 700; font-size: 0.92rem; }
+.bd-chg { text-align: right; font-size: 0.8rem; color: var(--text-2); }
+.bd-more { padding: 0 14px 14px 52px; font-size: 0.88rem; line-height: 1.6; }
+.bd-more p { margin: 2px 0; }
+.bd-srcs { margin: 0 0 8px; padding-left: 18px; font-size: 0.86rem; line-height: 1.8; }
+@media (max-width: 560px) {
+  .bd-row > summary { grid-template-columns: 24px 1fr 74px 50px; gap: 8px; padding: 12px 8px; }
+  .bd-bar { grid-column: 2 / -1; grid-row: 2; height: 8px; }
+  .bd-more { padding: 0 8px 12px 40px; }
+}

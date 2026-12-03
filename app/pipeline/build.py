@@ -1259,6 +1259,23 @@ def econ_cards(E, out, kser):
         json.dump(state, f, ensure_ascii=False, indent=1)
     return cards
 
+
+def budget_data():
+    """public/budget-data.json from data/source/budget/manual.json (official figures copied with
+    their sources while the Open Fiscal Data API is unreachable from the runner)."""
+    f = SRC / 'budget' / 'manual.json'
+    if not f.exists():
+        return
+    d = json.load(open(f, encoding='utf-8'))
+    t = d['total']
+    d['per_day'] = round(t['final'] * 1e4 / 365)  # 억 원 a day
+    d['growth'] = round((t['final'] / t['prev'] - 1) * 100, 1)
+    for a in d['areas']:
+        a['share'] = round(a['amount'] / t['proposal'] * 100, 1)
+        a['per_day'] = round(a['amount'] * 1e4 / 365)
+    with open(APP / 'public' / 'budget-data.json', 'w', encoding='utf-8') as fo:
+        json.dump(d, fo, ensure_ascii=False, separators=(',', ':'))
+
 # ---------- national audit (국정감사) ----------
 
 # committees renamed mid-term: compare under one name
@@ -1490,6 +1507,7 @@ def main():
     pledge_data(S, load_module(APP / 'lib' / 'score-run.js')['scores'])
     poll_data(S)
     econ_data()
+    budget_data()
     highlights()
     import og
     og.build_all(recs, load_module(APP / 'lib' / 'score-run.js'), vote_index, APP / 'public' / 'vote-data', S.meta['data_as_of'])
