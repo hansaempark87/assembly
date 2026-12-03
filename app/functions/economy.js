@@ -1,9 +1,7 @@
-// GET /economy — headline figures rendered on the server for crawlers.
+// GET /economy — the plain top cards rendered on the server for crawlers.
 import { esc, setHtml } from '../lib/seo.js';
 
-const last = (pts) => (pts && pts.length ? pts[pts.length - 1] : null);
 const label = (t) => (/Q/.test(t) ? `${t.slice(0, 4)}년 ${t.slice(5)}분기` : t.length === 6 ? `${t.slice(0, 4)}년 ${Number(t.slice(4))}월` : `${t}년`);
-const sgn = (v) => `${v > 0 ? '+' : ''}${v}%`;
 
 export async function onRequestGet({ env, request, next }) {
   const res = await next();
@@ -16,14 +14,10 @@ export async function onRequestGet({ env, request, next }) {
   } catch {
     return res;
   }
-  if (!d.ready) return res;
-  const rows = [
-    ['경제성장률(실질, 1년 전 대비)', last(d.vs && d.vs.gdp), sgn],
-    ['가구당 실질 처분가능소득(1년 전 대비)', last(d.vs && d.vs.hh_rdi), sgn],
-    ['소비자물가(1년 전 대비)', last(d.prices && d.prices.cpi), sgn],
-    ['고용률', last(d.jobs && d.jobs.rate), (v) => `${v}%`],
-    ['기준금리', last(d.housing && d.housing.base), (v) => `${v}%`],
-  ].filter(([, p]) => p);
-  const html = rows.map(([l, p, f]) => `<div class="po-kpi"><span class="po-kl">${esc(l)}</span><b class="num">${esc(f(p[1]))}</b><small>${esc(label(p[0]))}</small></div>`).join('');
-  return new HTMLRewriter().on('#ec-kpis', setHtml(html)).transform(res);
+  if (!d.ready || !d.cards) return res;
+  const html = d.cards.map((c) => {
+    const what = c.change === null || c.change === undefined ? c.value : `1년 전 같은 때보다 ${Math.abs(c.change)}${c.unit === '명' ? '명' : c.unit} ${c.words}${c.value ? ` · ${c.value}` : ''}`;
+    return `<div class="card ec-card"><div class="ec-q">${esc(c.icon)} ${esc(c.q)}</div><div class="ec-big ec-big-t">${esc(what)}</div><div class="ec-meta"><span>${esc(label(c.period))} 기준</span></div></div>`;
+  }).join('');
+  return new HTMLRewriter().on('#ec-cards', setHtml(html)).transform(res);
 }
