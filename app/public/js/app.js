@@ -102,10 +102,10 @@
       $('hl-po-num').innerHTML = `${p.approve}%<small>대통령 직무 긍정</small>`;
       $('hl-po-meta').textContent = `부정 ${p.disapprove}%${delta} · ${(p.source || '').replace('한국', '')} ${md(p.date)} 조사`;
     }
-    if (h.econ) {
-      const e = h.econ, sg = (v) => `${v > 0 ? '+' : ''}${v}%`;
-      $('hl-ec-num').innerHTML = `${sg(e.hh)}<small>가구 실질 처분가능소득</small>`;
-      $('hl-ec-meta').textContent = `같은 기간 경제성장률 ${sg(e.gdp)} · ${e.q.slice(0, 4)}년 ${e.q.slice(5)}분기, 1년 전 대비`;
+    if (h.econ && h.econ.length) {
+      const amt = (c) => (c.unit === '명' ? `${Math.floor(Math.abs(c.change) / 10000)}만${Math.round((Math.abs(c.change) % 10000) / 1000) ? ` ${Math.round((Math.abs(c.change) % 10000) / 1000)}천` : ''} 명` : `${Math.abs(c.change)}${c.unit}`);
+      $('hl-ec-num').innerHTML = '<small class="hl-ec-k">1년 전 같은 때보다</small>';
+      $('hl-ec-meta').innerHTML = h.econ.map((c) => `<span class="hl-ec-row">${c.icon} ${esc(c.q.split(',')[0])} <b>${c.dir > 0 ? '▲' : c.dir < 0 ? '▼' : '–'} ${amt(c)}</b></span>`).join('');
     }
   }
 

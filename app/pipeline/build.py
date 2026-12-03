@@ -1098,9 +1098,163 @@ def econ_data():
         out['jobs']['youth_unemp'] = _pts(kser('youth', 'T22', 'A.20', 'B.00'))
     if K.get('nonreg') and out.get('jobs'):
         out['jobs']['nonreg'] = _pts(kser('nonreg', 'T001', '00'))
+    out['cards'] = econ_cards(E, out, kser)
+    out['checked'] = dt.date.today().isoformat()
     with open(path, 'w', encoding='utf-8') as fo:
         json.dump(out, fo, ensure_ascii=False, separators=(',', ':'))
 
+
+
+# release habits, for "다음 발표" (typical timing; the agencies publish exact calendars)
+ECON_NEXT = {  # key: (months after the period ends when it comes out, part of month)
+    'money': (2, '하순'), 'gap': (2, '하순'), 'debt': (2, '하순'), 'prices': (1, '초'), 'jobs': (1, '중순'),
+    'house': (0, '말'), 'loan': (1, '말'), 'mood': (0, '하순'),
+}
+
+
+def _prev_month(t):
+    """'202601' -> '202512'"""
+    y, m = int(t[:4]), int(t[4:])
+    return f'{y - 1}12' if m == 1 else f'{y}{m - 1:02d}'
+
+
+def _next_release(period, key):
+    """'202611' -> the month the next period is usually published, e.g. '1월 초'"""
+    lag, part = ECON_NEXT[key]
+    if 'Q' in period:
+        y, q = int(period[:4]), int(period[5])
+        y, q = (y + 1, 1) if q == 4 else (y, q + 1)
+        m = q * 3 + lag
+    else:
+        y, m = int(period[:4]), int(period[4:]) + 1 + lag
+    while m > 12:
+        y, m = y + 1, m - 12
+    return f'{m}월 {part}'
+
+
+def _streak(vals, sign=True):
+    """how many latest values in a row share the last value's sign (sign=True) or direction of change"""
+    if sign:
+        last = vals[-1]
+        s = (last > 0) - (last < 0)
+        n = 0
+        for v in reversed(vals):
+            if ((v > 0) - (v < 0)) != s or s == 0:
+                break
+            n += 1
+        return s, n
+    diffs = [b - a for a, b in zip(vals, vals[1:])]
+    return _streak(diffs) if diffs else (0, 0)
+
+
+def econ_cards(E, out, kser):
+    """the eight plain cards at the top of /economy: a question, which way it went against the
+    same time a year earlier (and the month before, where seasons do not distort it), a short
+    run of recent values, how often it comes out and when the next one is due. No judgement."""
+    g = lambda k: E.get(k, {})
+    unit_q = {'Q': '분기', 'M': '달'}
+    state_path = APP / 'data' / 'econ-state.json'
+    state = json.load(open(state_path, encoding='utf-8')) if state_path.exists() else {}
+    today = dt.date.today().isoformat()
+    cards = []
+
+    def add(key, icon, q, period, cycle, value, change, change_unit, words, spark, extra=None, streak=None, mom=None, note=''):
+        st = state.get(key)
+        if not st:
+            st = {'period': period, 'seen': None}
+        elif st['period'] != period:
+            st = {'period': period, 'seen': today}
+        state[key] = st
+        d = 0 if change is None or abs(change) < (0.05 if change_unit != '명' else 5) else (1 if change > 0 else -1)
+        cards.append({'key': key, 'icon': icon, 'q': q, 'period': period, 'cycle': cycle, 'value': value,
+                      'change': change, 'unit': change_unit, 'dir': d, 'words': words[d + 1] if change is not None else '',
+                      'spark': spark[-12:], 'extra': extra, 'mom': mom, 'note': note,
+                      'streak': streak, 'next': _next_release(period, key), 'new': st['seen']})
+
+    def run_text(vals, up, down, per):
+        s, n = _streak(vals)
+        if n >= 2 and s:
+            return f'{n}{per} 연속 {up if s > 0 else down}'
+        return None
+
+    # 1. money left to spend (real, per household)
+    rdi = out['vs']['hh_rdi']
+    if rdi:
+        t, v = rdi[-1]
+        won = _series(g('hh'), '1', 'I36T', 'I36A').get(t)
+        add('money', '💰', '쓸 수 있는 돈, 늘었나?', t, 'Q', f'가구당 한 달 {won / 10000:,.0f}만 원' if won else '', v, '%',
+            ('줄었어요', '비슷해요', '늘었어요'), rdi, streak=run_text([x[1] for x in rdi], '늘었어요', '줄었어요', '분기'),
+            note='세금·보험료·이자를 빼고 실제로 쓸 수 있는 돈. 물가 오른 만큼 빼고 계산')
+    # 2. prices
+    cpi = _series(g('cpi'), '0')
+    yoy = out['prices']['cpi'] if out.get('prices') else []
+    if yoy:
+        t, v = yoy[-1]
+        pm = _prev_month(t)
+        mom = round((cpi[t] / cpi[pm] - 1) * 100, 1) if cpi.get(t) and cpi.get(pm) else None
+        vals = [x[1] for x in yoy]
+        trend = None
+        if len(vals) >= 4:
+            s, n = _streak(vals, sign=False)
+            trend = f'오르는 폭이 {n}달째 {"커지는" if s > 0 else "줄어드는"} 중' if s and n >= 2 else None
+        add('prices', '🛒', '물가, 얼마나 올랐나?', t, 'M', '', v, '%', ('내렸어요', '비슷해요', '올랐어요'), yoy, mom=mom, streak=trend,
+            note='소비자물가 전체')
+    # 3. people in work
+    J = out.get('jobs')
+    if J and J.get('employed_chg') is not None:
+        rate = J['rate']
+        mom = round(rate[-1][1] - rate[-2][1], 1) if len(rate) > 1 else None
+        emp = _series(g('jobs'), 'I61BA', 'I28A')
+        spark = [[t, round(emp[t] - emp[_prev(t, 'M')])] for t in sorted(emp) if emp.get(_prev(t, 'M'))]
+        add('jobs', '💼', '일하는 사람, 늘었나?', J['m'], 'M', f'일하는 사람 비율 {rate[-1][1]}%', J['employed_chg'] * 1000, '명',
+            ('줄었어요', '비슷해요', '늘었어요'), spark, mom=mom, streak=run_text([x[1] for x in spark], '늘었어요', '줄었어요', '달'),
+            note='15세 이상 취업자 수. 비율의 지난달 비교는 계절 영향을 뺀 값')
+    # 4. house and jeonse prices
+    H = out['housing']
+    if H['house']['all']:
+        t, v = H['house']['all'][-1]
+        js = dict(map(tuple, H['jeonse']['all'])).get(t)
+        idx = _series(g('house'), 'P63A')
+        pm = _prev_month(t)
+        mom = round((idx[t] / idx[pm] - 1) * 100, 2) if idx.get(t) and idx.get(pm) else None
+        add('house', '🏠', '집값·전셋값은?', t, 'M', f'전셋값 1년 전보다 {js:+.1f}%' if js is not None else '', v, '%',
+            ('내렸어요', '비슷해요', '올랐어요'), H['house']['all'], mom=mom,
+            streak=run_text([x[1] for x in H['house']['all']], '올랐어요', '내렸어요', '달'), note='전국 집값(KB국민은행 지수)')
+    # 5. loan interest
+    if H['mortgage']:
+        t, v = H['mortgage'][-1]
+        y1 = dict(map(tuple, H['mortgage'])).get(_prev(t, 'M'))
+        mom = round(v - H['mortgage'][-2][1], 2) if len(H['mortgage']) > 1 else None
+        s, n = _streak([x[1] for x in H['mortgage']], sign=False)
+        add('loan', '🏦', '대출 이자는?', t, 'M', f'주택담보대출 금리 연 {v}%', round(v - y1, 2) if y1 is not None else None, '%p',
+            ('내렸어요', '비슷해요', '올랐어요'), H['mortgage'], mom=mom,
+            streak=f'{n}달째 {"오르는" if s > 0 else "내리는"} 중' if s and n >= 2 else None, note='은행이 그달 새로 내준 주택담보대출 평균 금리')
+    # 6. household debt
+    if H['credit']:
+        t, v = H['credit'][-1]
+        cy = dict(map(tuple, H['credit_yoy'])).get(t)
+        add('debt', '💳', '가계 빚은?', t, 'Q', f'모두 {v / 1000:,.0f}조 원', cy, '%', ('줄었어요', '비슷해요', '늘었어요'),
+            H['credit_yoy'], streak=run_text([x[1] for x in H['credit_yoy']], '늘었어요', '줄었어요', '분기'),
+            note='은행 대출과 카드 할부 등을 합친 가계 빚')
+    # 7. low vs high income
+    dec = out['dist'].get('dec')
+    if dec:
+        lo, hi = dec['rows'][0], dec['rows'][-1]
+        add('gap', '📊', '소득 따라 다르게 변했나?', dec['q'], 'Q', f'하위 10% {lo["disp_chg"]:+.1f}% · 상위 10% {hi["disp_chg"]:+.1f}%',
+            None, '%', ('', '', ''), [], extra=[{'label': f'{r["d"]}', 'v': r['disp_chg']} for r in dec['rows']],
+            note='소득 순으로 10줄 세웠을 때 각 줄의 쓸 수 있는 돈 변화(금액 그대로)')
+    # 8. how people feel
+    M = out.get('mood')
+    if M and M['csi']:
+        t, v = M['csi'][-1]
+        mom = round(v - M['csi'][-2][1], 1) if len(M['csi']) > 1 else None
+        add('mood', '🙂', '사람들은 경기를 어떻게 느끼나?', t, 'M',
+            '"좋아질 것" 응답이 더 많아요' if v > 100 else '"나빠질 것" 응답이 더 많아요' if v < 100 else '반반이에요', None, '', ('', '', ''),
+            M['csi'], mom=mom, note=f'소비자심리지수 {v} (100보다 크면 좋아진다는 응답이 더 많음)')
+
+    with open(state_path, 'w', encoding='utf-8') as f:
+        json.dump(state, f, ensure_ascii=False, indent=1)
+    return cards
 
 # ---------- national audit (국정감사) ----------
 
@@ -1289,11 +1443,10 @@ def highlights():
     ec = APP / 'public' / 'econ-data.json'
     if ec.exists():
         d = json.load(open(ec, encoding='utf-8'))
-        if d.get('ready') and d['vs']['hh_rdi'] and d['vs']['gdp']:
-            q, hh = d['vs']['hh_rdi'][-1]
-            gdp = dict(map(tuple, d['vs']['gdp'])).get(q)
-            if gdp is not None:
-                out['econ'] = {'q': q, 'hh': hh, 'gdp': gdp}
+        if d.get('ready') and d.get('cards'):
+            pick = {c['key']: c for c in d['cards']}
+            out['econ'] = [{k: pick[key][k] for k in ('icon', 'q', 'change', 'unit', 'dir', 'words')}
+                           for key in ('money', 'prices', 'jobs') if key in pick and pick[key]['change'] is not None]
     au = APP / 'public' / 'audit.json'
     if au.exists():
         years = json.load(open(au, encoding='utf-8')).get('years') or {}

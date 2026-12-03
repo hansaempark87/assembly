@@ -1,0 +1,34 @@
+{
+ "money": {
+  "period": "2026Q3",
+  "seen": null
+ },
+ "prices": {
+  "period": "202611",
+  "seen": null
+ },
+ "jobs": {
+  "period": "202610",
+  "seen": null
+ },
+ "house": {
+  "period": "202611",
+  "seen": null
+ },
+ "loan": {
+  "period": "202610",
+  "seen": null
+ },
+ "debt": {
+  "period": "2026Q3",
+  "seen": null
+ },
+ "gap": {
+  "period": "2026Q3",
+  "seen": null
+ },
+ "mood": {
+  "period": "202611",
+  "seen": null
+ }
+}
