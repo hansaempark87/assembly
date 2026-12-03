@@ -86,9 +86,11 @@
   }
 
   // ---- a folding detail section; a card at the top opens it ----
+  const OF = { 'd-money': ['money'], 'd-prices': ['prices'], 'd-jobs': ['jobs'], 'd-house': ['house', 'loan', 'debt'], 'd-gap': ['gap'], 'd-mood': ['mood'] };
+  let CARDS = [];
   const section = (id, title, sub, body, note) => `<details class="card section ec-sec" id="${id}">
     <summary><span><b class="card-title">${title}</b>${sub ? `<small>${sub}</small>` : ''}</span><i class="ec-chev" aria-hidden="true"></i></summary>
-    <div class="ec-body">${body}${note ? `<p class="ec-note">${note}</p>` : ''}</div></details>`;
+    <div class="ec-body">${OF[id] ? summary(CARDS.filter((c) => OF[id].includes(c.key))) : ''}${body}${note ? `<p class="ec-note">${note}</p>` : ''}</div></details>`;
 
   // ---- plain wording ----
   const CYCLE = { M: '매달', Q: '3개월마다', A: '1년마다' };
@@ -121,32 +123,51 @@
       <div class="ec-dec-l"><span>소득 하위</span><span>상위</span></div>`;
   }
 
+  const shortPeriod = (t) => (isQ(t) ? `${t.slice(5)}분기` : t.length === 6 ? `${Number(t.slice(4))}월` : `${t}년`);
+  const unitOf = (c) => (c.unit === '명' ? '' : c.unit);
+  const bigNum = (c) => {
+    if (c.key === 'gap' && c.extra) {
+      const lo = c.extra[0].v, hi = c.extra[c.extra.length - 1].v;
+      return `<span class="ec-two"><small>하위</small>${arrow(lo)}${fx(Math.abs(lo))}%<small>상위</small>${arrow(hi)}${fx(Math.abs(hi))}%</span>`;
+    }
+    if (c.key === 'mood') return `${fx(c.num)}<small class="ec-u">/ 100 보통</small>`;
+    if (c.change === null || c.change === undefined) return '–';
+    const v = c.unit === '명' ? `${fx(Math.abs(c.change) / 10000, 1)}만 명` : `${fx(Math.abs(c.change), c.unit === '%p' ? 2 : 1)}${unitOf(c)}`;
+    return `<span class="ec-arrow">${arrow(c.dir)}</span>${v}`;
+  };
+
+  // the card: name, one number, the month it covers. Everything else is in the details.
   function topCard(c) {
-    const isNew = recent(c.new);
-    const head = c.change === null || c.change === undefined
-      ? `<div class="ec-big ec-big-t">${esc(c.value)}</div>`
-      : `<div class="ec-big"><span class="ec-arrow">${arrow(c.dir)}</span>${c.dir ? `${amount(c.change, c.unit)} ${c.words}` : c.words}</div>
-         <div class="ec-sub">1년 전 같은 때보다${c.value ? ` · ${esc(c.value)}` : ''}</div>`;
-    const mom = c.mom !== null && c.mom !== undefined
-      ? `<div class="ec-mom">지난달보다 ${c.mom === 0 ? '같아요' : `${arrow(c.mom)} ${fx(Math.abs(c.mom), 2)}${c.key === 'mood' ? '' : c.key === 'jobs' || c.key === 'loan' ? '%p' : '%'}`}</div>` : '';
-    const pic = c.extra ? deciles(c.extra) : spark(c.spark, c.key !== 'loan' && c.key !== 'mood');
-    return `<a class="card ec-card" href="#d-${c.key}" data-open="d-${c.key}">
-      <div class="ec-q"><span class="ec-ic" aria-hidden="true">${c.icon}</span><span>${esc(c.q)}</span>${isNew ? `<b class="ec-new">새로 나옴</b>` : ''}</div>
-      ${head}${mom}
-      <div class="ec-pic">${pic}</div>
-      ${c.streak ? `<div class="ec-streak">${esc(c.streak)}</div>` : ''}
-      <div class="ec-meta"><span>${label(c.period)} 기준</span><span>${CYCLE[c.cycle]} 발표 · 다음 ${esc(c.next)}</span></div>
+    return `<a class="card ec-card" href="#d-${c.key}" data-open="d-${c.key}" aria-label="${esc(c.label)} 자세히 보기">
+      <div class="ec-q"><span class="ec-ic" aria-hidden="true">${c.icon}</span>${esc(c.label)}${recent(c.new) ? '<i class="ec-dot" title="새로 나옴"></i>' : ''}</div>
+      <div class="ec-big">${bigNum(c)}</div>
+      <div class="ec-when">${c.key === 'mood' ? '' : '1년 전보다 · '}${shortPeriod(c.period)}</div>
     </a>`;
+  }
+
+  // inside the details: the full sentence for each card in that section
+  function summary(cards) {
+    return `<div class="ec-sum">${cards.map((c) => {
+      const main = c.change === null || c.change === undefined ? esc(c.value)
+        : `1년 전 같은 때보다 <b>${c.dir ? `${amount(c.change, c.unit)} ${c.words}` : c.words}</b>${c.value ? ` · ${esc(c.value)}` : ''}`;
+      const mom = c.mom !== null && c.mom !== undefined
+        ? `지난달보다 ${c.mom === 0 ? '같아요' : `${arrow(c.mom)} ${fx(Math.abs(c.mom), 2)}${c.key === 'mood' ? '' : c.key === 'jobs' || c.key === 'loan' ? '%p' : '%'}`}` : '';
+      return `<div class="ec-sum-r"><div class="ec-sum-h">${c.icon} ${esc(c.label)}${recent(c.new) ? ` <b class="ec-new">${md(c.new)} 새로 나옴</b>` : ''}</div>
+        <p>${main}</p>${mom || c.streak ? `<p class="ec-sum-s">${[mom, c.streak && esc(c.streak)].filter(Boolean).join(' · ')}</p>` : ''}
+        ${c.note ? `<p class="ec-sum-n">${esc(c.note)}</p>` : ''}
+        <p class="ec-sum-m">${label(c.period)} 기준 · ${CYCLE[c.cycle]} 발표 · 다음 발표 보통 ${esc(c.next)}</p></div>`;
+    }).join('')}</div>`;
   }
 
   function render(D) {
     const V = D.vs, HH = D.hh, J = D.jobs, P = D.prices, Hs = D.housing, M = D.mood, Dd = D.dist;
     const cards = D.cards || [];
+    CARDS = cards;
 
     // when the figures were last checked, and what came out lately
     const fresh = cards.filter((c) => recent(c.new));
     $('ec-update').innerHTML = `<span>📅 매일 아침 새 통계를 확인합니다 · 마지막 확인 <b>${md(D.checked)}</b></span>
-      ${fresh.length ? `<span>새로 나온 통계: ${fresh.map((c) => `${esc(c.q.split(',')[0])}(${md(c.new)})`).join(', ')}</span>` : ''}`;
+      ${fresh.length ? `<span>새로 나온 통계: ${fresh.map((c) => `${esc(c.label)}(${md(c.new)})`).join(", ")}</span>` : ''}`;
     $('ec-cards').innerHTML = cards.map(topCard).join('');
 
     let html = '';

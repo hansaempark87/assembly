@@ -1158,7 +1158,10 @@ def econ_cards(E, out, kser):
     today = dt.date.today().isoformat()
     cards = []
 
-    def add(key, icon, q, period, cycle, value, change, change_unit, words, spark, extra=None, streak=None, mom=None, note=''):
+    SHORT = {'money': '쓸 수 있는 돈', 'prices': '물가', 'jobs': '일하는 사람', 'house': '집값', 'loan': '대출 이자',
+             'debt': '가계 빚', 'gap': '소득별 변화', 'mood': '체감 경기'}
+
+    def add(key, icon, q, period, cycle, value, change, change_unit, words, spark, extra=None, streak=None, mom=None, note='', num=None):
         st = state.get(key)
         if not st:
             st = {'period': period, 'seen': None}
@@ -1166,7 +1169,7 @@ def econ_cards(E, out, kser):
             st = {'period': period, 'seen': today}
         state[key] = st
         d = 0 if change is None or abs(change) < (0.05 if change_unit != '명' else 5) else (1 if change > 0 else -1)
-        cards.append({'key': key, 'icon': icon, 'q': q, 'period': period, 'cycle': cycle, 'value': value,
+        cards.append({'key': key, 'label': SHORT[key], 'num': num, 'icon': icon, 'q': q, 'period': period, 'cycle': cycle, 'value': value,
                       'change': change, 'unit': change_unit, 'dir': d, 'words': words[d + 1] if change is not None else '',
                       'spark': spark[-12:], 'extra': extra, 'mom': mom, 'note': note,
                       'streak': streak, 'next': _next_release(period, key), 'new': st['seen']})
@@ -1250,7 +1253,7 @@ def econ_cards(E, out, kser):
         mom = round(v - M['csi'][-2][1], 1) if len(M['csi']) > 1 else None
         add('mood', '🙂', '사람들은 경기를 어떻게 느끼나?', t, 'M',
             '"좋아질 것" 응답이 더 많아요' if v > 100 else '"나빠질 것" 응답이 더 많아요' if v < 100 else '반반이에요', None, '', ('', '', ''),
-            M['csi'], mom=mom, note=f'소비자심리지수 {v} (100보다 크면 좋아진다는 응답이 더 많음)')
+            M['csi'], mom=mom, num=v, note=f'소비자심리지수 {v} (100보다 크면 좋아진다는 응답이 더 많음)')
 
     with open(state_path, 'w', encoding='utf-8') as f:
         json.dump(state, f, ensure_ascii=False, indent=1)
