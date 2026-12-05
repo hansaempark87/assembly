@@ -14,7 +14,7 @@ PUBLIC = APP / 'public'
 
 def main():
     changed = 0
-    for page in sorted(PUBLIC.glob('*.html')):
+    for page in sorted([*PUBLIC.glob('*.html'), *PUBLIC.glob('guide/*.html')]):
         html = page.read_text(encoding='utf-8')
 
         def stamp(m):

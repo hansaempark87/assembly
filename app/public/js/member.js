@@ -380,10 +380,12 @@
       ? `<div class="card-foot">겸직 기간의 표결 ${num(m.raw.vote_eligible - m.vote_eligible)}회 · 본회의 ${num(m.raw.attendance_meetings - m.attendance_meetings)}일 · 위원회 ${num(m.raw.committee_meetings_total - m.committee_meetings_total)}회와 재임 ${num(m.tenure_days - m.observed_days)}일은 평가의 분자·분모에서 함께 뺐습니다. 국가 공직 수행 기간을 의정활동 부진으로 계산하지 않기 위해서입니다.</div>`
       : '';
 
-    const summary =
+    const reflected = (m.lead_passed || 0) + (m.lead_alternative || 0);
+    const story = `${esc(m.name)} 의원은 대표발의한 법안 ${num(m.lead_count || 0)}건 가운데 ${num(reflected)}건을 법에 반영했고${m.committees && m.committees.length ? `, ${m.committees.map(esc).join('·')}에서 활동합니다` : '습니다'}.`;
+    const summary = `<div class="card-foot">${story}${
       m.eligible && best && worst && best !== worst
-        ? `<div class="card-foot">가장 높은 항목은 <b>${best.label}</b>(${topText(m[best.pctKey])}), 가장 낮은 항목은 <b>${worst.label}</b>(${topText(m[worst.pctKey])})입니다.</div>`
-        : '';
+        ? ` 가장 높은 항목은 <b>${best.label}</b>(${topText(m[best.pctKey])}), 가장 낮은 항목은 <b>${worst.label}</b>(${topText(m[worst.pctKey])})입니다.` : ''}
+      <span class="m-note">공식 기록으로 확인되는 기본 업무만 비교합니다. 지역 활동처럼 기록에 남지 않는 일은 담지 않습니다. <a href="/method">평가 방법</a></span></div>`;
 
     const cards = METRICS.map((mt) => {
       const v = mt.rate(m);
