@@ -1416,3 +1416,19 @@ details.ec-sec { scroll-margin-top: 70px; }
   .bd-bar { grid-column: 2 / -1; grid-row: 2; height: 8px; }
   .bd-more { padding: 0 8px 12px 40px; }
 }
+
+/* home intro and guide glossary */
+.intro-box { margin: 0 0 12px; padding: 0; }
+.intro-box > summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 18px; font-size: 0.95rem; }
+.intro-box > summary::-webkit-details-marker { display: none; }
+.intro-box[open] > summary .ec-chev { transform: rotate(-135deg); }
+.intro-body { padding: 0 18px 16px; font-size: 0.9rem; line-height: 1.7; color: var(--text-2); }
+.intro-body h2 { font-size: 0.98rem; color: var(--text); margin: 12px 0 4px; }
+.intro-body p, .intro-body ul { margin: 0 0 6px; }
+.intro-body ul { padding-left: 18px; }
+.prose dl.glossary { margin: 8px 0 16px; }
+.prose dl.glossary dt { font-weight: 700; color: var(--text); margin-top: 10px; }
+.prose dl.glossary dd { margin: 2px 0 0; }
+.prose ol { padding-left: 20px; margin: 8px 0; }
+.foot-op { font-size: 0.8rem; }
+.m-note { display: block; margin-top: 6px; font-size: 0.78rem; color: var(--text-3); }

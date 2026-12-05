@@ -4,7 +4,7 @@
 // are listed once they have a summary.
 import { run, allMembers } from '../lib/scoring.js';
 
-export const GUIDES = ['bill-process', 'vote', 'attendance', 'audit'];
+export const GUIDES = ['bill-process', 'vote', 'attendance', 'audit', 'lawmaker', 'committee', 'budget', 'party', 'polls', 'stats', 'petition', 'glossary'];
 
 export async function onRequestGet({ env, request }) {
   const origin = new URL(request.url).origin;

@@ -55,6 +55,8 @@ export function memberNarrative(m, members) {
   if (m.attendance_rate !== null && m.attendance_rate !== undefined)
     s.push(`본회의 출석률은 ${pct(m.attendance_rate)}(중간값 ${pct(ma)}), 위원회 출석률은 ${pct(m.committee_attendance_rate)}(중간값 ${pct(mc)})입니다.`);
   s.push(m.eligible ? `네 가지 지표를 합친 종합 순위는 ${ev.length}명 중 ${m.rank}위로 ${m.grade}등급입니다.` : `재임 기간이나 겸직 때문에 종합 등급은 매기지 않았습니다.`);
+  if (m.committee) s.push(`소속 상임위원회는 ${m.committee}로, 이 분야의 법안과 예산을 먼저 심사합니다.`);
+  s.push('이 숫자들은 공식 기록으로 확인되는 기본 업무를 보여 줄 뿐, 지역 활동이나 정책 토론처럼 기록에 남지 않는 일까지 평가하지는 않습니다. 청가나 출장으로 빠진 회의도 출석으로 세지 않으며, 장관 등을 겸한 기간은 평가에서 뺍니다.');
   return s.join(' ');
 }
 
