@@ -18,7 +18,7 @@
 <script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="preconnect" href="https://cdn.jsdelivr.net">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="/css/style.css?v=80e91f8f">
+<link rel="stylesheet" href="/css/style.css?v=c0f78796">
 <meta name="google-adsense-account" content="ca-pub-5233299197407834">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5233299197407834" crossorigin="anonymous"></script>
 <link rel="canonical" href="https://assembly-korea.com/about">
@@ -43,7 +43,7 @@
 </header>
 
 <main class="doc">
-<nav class="subnav" aria-label="하위 메뉴"><a href="/about" aria-current="page">서비스 소개</a><a href="/method">평가 방법</a><a href="/notes">데이터 처리 기준</a><a href="/guide/">국회 이해하기</a></nav>
+<nav class="subnav" aria-label="하위 메뉴"><a href="/about" aria-current="page">서비스 소개</a><a href="/method">평가 방법</a><a href="/notes">데이터 처리 기준</a><a href="/guide/">국회 이해하기</a><a href="/report/">주간 리포트</a></nav>
 <article class="card prose">
   <h1>서비스 소개</h1>
   <p class="lead">국회의원은 우리가 낸 세금으로 1억 원이 훌쩍 넘는 연봉과 보좌진, 사무실을 지원받습니다. 그렇다면 최소한 <b>그 값을 하고 있는지</b>는 시민이 확인할 수 있어야 합니다. <b>일하는 국회</b>는 제22대 국회의원 299명이 실제로 얼마나 일하는지를 국회가 직접 공개한 공식 기록으로 따져 보는 서비스입니다.</p>
@@ -75,6 +75,15 @@
   <h2>알아두실 점</h2>
   <p>이 지표는 의원의 기본 업무를 보여줍니다. 지역구 활동, 정책 연구, 법안의 사회적 영향처럼 공식 기록으로 측정할 수 없는 활동은 포함하지 않습니다. 등급은 공개된 비중에 따른 상대 지표이며, 특정 의원을 비난하거나 지지하기 위한 것이 아닙니다. 데이터 처리에 판단이 필요했던 부분은 <a href="/notes">데이터 처리 기준</a>에 모두 공개합니다.</p>
 
+  <h2 id="maker">만든 사람</h2>
+  <p>일하는 국회는 데이터 과학 전문가 <b>박상민</b>이 개인적으로 만들고 운영합니다. 흩어진 공식 기록을 모아 같은 기준으로 계산하고, 그 결과를 누구나 이해할 수 있게 보여 주는 일을 국회 기록에 그대로 적용했습니다. 국회, 정부, 정당이나 특정 단체와 관계가 없고 그 지원도 받지 않는 독립 프로젝트입니다.</p>
+  <h2>데이터는 이렇게 검증합니다</h2>
+  <ul>
+    <li><b>매일 자동으로 다시 계산합니다.</b> 매일 아침 국회 공개 자료를 새로 받아 모든 숫자를 처음부터 다시 계산합니다.</li>
+    <li><b>이상하면 자동 반영을 멈춥니다.</b> 이미 끝난 기록의 숫자가 줄어드는 등 원자료가 이상하게 바뀌면 사이트에 바로 반영하지 않고, 원문과 대조해 확인한 뒤 반영합니다.</li>
+    <li><b>AI를 쓴 부분은 밝힙니다.</b> 법안 쉬운 요약, 바뀌는 법 카드, 주간 리포트는 공식 기록을 바탕으로 AI가 초안을 씁니다. 주간 리포트는 글 속 숫자가 기록과 같은지 자동으로 확인한 뒤에만 싣고, 등급과 순위 계산에는 AI를 쓰지 않습니다.</li>
+  </ul>
+
   <h2 id="contact">문의·정정 요청</h2>
   <p>수치 오류, 원자료와 다른 부분, 겸직 기간 날짜 오류 등을 발견하시면 알려주세요. 원문 근거를 확인한 뒤 정정하고, 정정 내역은 변경 기록에 남깁니다.</p>
   <ul>
@@ -86,6 +95,7 @@
 <footer class="site">
   <nav class="foot-links" aria-label="사이트 정보">
     <a href="/guide">국회 이해하기</a>
+    <a href="/report/">주간 리포트</a>
     <a href="/about">서비스 소개</a>
     <a href="/method">평가 방법</a>
     <a href="/notes">데이터 처리 기준</a>

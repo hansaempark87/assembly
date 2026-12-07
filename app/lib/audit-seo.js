@@ -40,7 +40,7 @@ export function rewrite(res, D, url, full) {
   const canonical = `${url.origin}${url.pathname}?id=${encodeURIComponent(D.id)}`;
   const set = (name, value) => ({ element: (el) => el.setAttribute(name, value) });
   return new HTMLRewriter()
-    .on('meta[name="robots"]', { element: (el) => el.remove() })
+    // meeting summaries are machine-written, so they stay out of search results (noindex kept)
     .on('title', { element: (el) => el.setInnerContent(title) })
     .on('meta[name="description"]', set('content', description))
     .on('meta[property="og:title"]', set('content', title))

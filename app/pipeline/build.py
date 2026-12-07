@@ -1276,6 +1276,96 @@ def budget_data():
     with open(APP / 'public' / 'budget-data.json', 'w', encoding='utf-8') as fo:
         json.dump(d, fo, ensure_ascii=False, separators=(',', ':'))
 
+
+# ---------- weekly reports (주간 리포트) ----------
+
+def report_pages():
+    """public/report/<monday>.html, public/report/index.html and index.json from
+    data/source/reports (pipeline/report.py): one plain article per week, rendered on disk
+    so readers and crawlers get the full text without scripts."""
+    import html as H
+    src = SRC / 'reports'
+    files = sorted(src.glob('*.json'), reverse=True) if src.exists() else []
+    out = APP / 'public' / 'report'
+    os.makedirs(out, exist_ok=True)
+    tpl = (APP / 'public' / 'guide' / 'vote.html').read_text(encoding='utf-8')
+    head, foot = tpl[:tpl.index('<main')], tpl[tpl.index('</main>') + len('</main>'):]
+    head = head.replace('<a href="/about" aria-current="page">소개</a>', '<a href="/about">소개</a>')
+    esc = lambda v: H.escape(str(v or ''), quote=True)
+    kd = lambda iso: f'{int(iso[5:7])}월 {int(iso[8:10])}일'
+    reports = [json.load(open(f, encoding='utf-8')) for f in files]
+    subnav = ('<nav class="subnav" aria-label="하위 메뉴"><a href="/about">서비스 소개</a><a href="/method">평가 방법</a>'
+              '<a href="/notes">데이터 처리 기준</a><a href="/guide/">국회 이해하기</a><a href="/report/"{cur}>주간 리포트</a></nav>')
+
+    def page(title, desc, canonical, body):
+        h = head
+        h = re.sub(r'<title>.*?</title>', f'<title>{esc(title)} — 일하는 국회</title>', h)
+        h = re.sub(r'<meta name="description" content="[^"]*">', f'<meta name="description" content="{esc(desc)}">', h)
+        h = re.sub(r'<meta property="og:title" content="[^"]*">', f'<meta property="og:title" content="{esc(title)}">', h)
+        h = re.sub(r'<meta property="og:description" content="[^"]*">', f'<meta property="og:description" content="{esc(desc)}">', h)
+        h = re.sub(r'<link rel="canonical" href="[^"]*">', f'<link rel="canonical" href="https://assembly-korea.com{canonical}">', h)
+        return h + body + foot
+
+    def bars(f):
+        rows = (f['plenary'].get('budget_votes') or [])[:2] + [v for v in f['plenary']['most_contested'] if v['split']][:4]
+        if not rows:
+            return ''
+        def row(v):
+            t = max(1, v['yes'] + v['no'] + v['abstain'])
+            seg = ''.join(f'<i class="{c}" style="flex:{n}"></i>' for c, n in (('y', v['yes']), ('n', v['no']), ('a', v['abstain'])) if n)
+            return (f'<li><a href="/vote?id={esc(v["id"])}">{esc(v["name"])}</a><span class="rp-bar" role="img" aria-label="찬성 {v["yes"]}, 반대 {v["no"]}, 기권 {v["abstain"]}">{seg}</span>'
+                    f'<small>찬성 {v["yes"]} · 반대 {v["no"]} · 기권 {v["abstain"]}</small></li>')
+        return (f'<figure class="rp-votes"><figcaption>주요 표결 결과</figcaption><ul>{"".join(row(v) for v in rows)}</ul>'
+                '<p class="rp-key"><span><i class="y"></i>찬성</span><span><i class="n"></i>반대</span><span><i class="a"></i>기권</span></p></figure>')
+
+    index = []
+    for i, r in enumerate(reports):
+        f = r['facts']
+        slug = r['start']
+        span = f'{kd(r["start"])} ~ {kd(r["end"])}'
+        nums = [('본회의 표결', f'{f["plenary"]["votes"]}건'), ('두 큰 정당 선택이 갈린 표결', f'{f["plenary"]["split_votes"]}건'),
+                ('통과한 생활 법', f'{len(f["life_laws"])}건'), ('새로 낸 법안', f'{f["new_bills"]["count"]}건')]
+        sections = ''
+        for k, sec in enumerate(r['sections']):
+            sections += f'<h2>{esc(sec["h"])}</h2>' + ''.join(f'<p>{esc(p)}</p>' for p in sec['paras'])
+            if k == 0:
+                sections += bars(f)
+        by = ('일하는 국회 편집' if r.get('model') == 'editor'
+              else '공식 기록에서 뽑은 숫자로 AI가 정리했고, 글 속 숫자가 기록과 같은지 자동으로 확인했습니다')
+        newer = reports[i - 1] if i > 0 else None
+        older = reports[i + 1] if i + 1 < len(reports) else None
+        nav = (f'<nav class="rp-nav">{f"<a href=/report/{older["start"]}>← 지난주</a>" if older else "<span></span>"}'
+               f'<a href="/report/">전체 목록</a>{f"<a href=/report/{newer["start"]}>다음 주 →</a>" if newer else "<span></span>"}</nav>')
+        body = f"""<main class="doc">
+{subnav.format(cur=' aria-current="page"')}
+<article class="card prose report">
+  <p class="rp-kicker">주간 리포트 · {span}</p>
+  <h1>{esc(r['title'])}</h1>
+  <p class="muted guide-meta">{esc(by)} · 운영 박상민(데이터 과학자) · <a href="/about#maker">만든 사람</a></p>
+  <div class="rp-sum"><b>이번 주 한눈에</b><ul>{''.join(f'<li>{esc(x)}</li>' for x in r['summary'])}</ul></div>
+  <dl class="rp-nums">{''.join(f'<div><dt>{a}</dt><dd>{b}</dd></div>' for a, b in nums)}</dl>
+  {sections}
+  <p class="rp-more">더 보기: <a href="/votes">본회의 표결</a> · <a href="/changes">바뀌는 법</a> · <a href="/polls">여론</a> · <a href="/budget">내 세금 어디 가나</a></p>
+  {nav}
+</article>
+</main>"""
+        desc = ' '.join(r['summary'])[:150]
+        (out / f'{slug}.html').write_text(page(f'주간 리포트 {span}: {r["title"]}', desc, f'/report/{slug}', body), encoding='utf-8')
+        index.append({'slug': slug, 'date': r['end'], 'span': span, 'title': r['title'], 'summary': r['summary']})
+
+    cards = ''.join(f'<a class="card guide-item rp-item" href="/report/{x["slug"]}"><small>{x["span"]}</small><b>{esc(x["title"])}</b><span>{esc(x["summary"][0])}</span></a>' for x in index)
+    body = f"""<main class="doc">
+{subnav.format(cur=' aria-current="page"')}
+<article class="card prose">
+  <h1>주간 리포트</h1>
+  <p class="lead">한 주 동안 국회에서 있었던 일을 공식 기록으로 정리합니다. 본회의 표결, 생활이 바뀌는 법, 새로 나온 법안, 여론과 경제 숫자를 매주 월요일 쉬운 말로 묶어 드립니다. 어느 정당이나 정치인도 평가하지 않고 기록만 전합니다.</p>
+</article>
+<div class="guide-list section">{cards or '<p class="card">첫 리포트를 준비하고 있습니다.</p>'}</div>
+</main>"""
+    (out / 'index.html').write_text(page('주간 리포트', '한 주 동안 국회에서 있었던 일을 공식 기록으로 쉽게 정리한 주간 리포트입니다.', '/report/', body), encoding='utf-8')
+    with open(out / 'index.json', 'w', encoding='utf-8') as fo:
+        json.dump({'reports': index}, fo, ensure_ascii=False, separators=(',', ':'))
+
 # ---------- national audit (국정감사) ----------
 
 # committees renamed mid-term: compare under one name
@@ -1508,6 +1598,7 @@ def main():
     poll_data(S)
     econ_data()
     budget_data()
+    report_pages()
     highlights()
     import og
     og.build_all(recs, load_module(APP / 'lib' / 'score-run.js'), vote_index, APP / 'public' / 'vote-data', S.meta['data_as_of'])

@@ -1432,3 +1432,30 @@ details.ec-sec { scroll-margin-top: 70px; }
 .prose ol { padding-left: 20px; margin: 8px 0; }
 .foot-op { font-size: 0.8rem; }
 .m-note { display: block; margin-top: 6px; font-size: 0.78rem; color: var(--text-3); }
+
+/* weekly report */
+.report .rp-kicker { margin: 0 0 6px; font-size: 0.82rem; font-weight: 700; color: var(--accent); }
+.rp-sum { margin: 16px 0; padding: 14px 16px; border-radius: 12px; background: var(--surface-2); }
+.rp-sum b { display: block; font-size: 0.86rem; color: var(--text); margin-bottom: 4px; }
+.rp-sum ul { margin: 0; padding-left: 18px; color: var(--text); }
+.rp-nums { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 0 0 8px; }
+.rp-nums div { padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; }
+.rp-nums dt { font-size: 0.74rem; color: var(--text-3); line-height: 1.35; }
+.rp-nums dd { margin: 2px 0 0; font-size: 1.15rem; font-weight: 800; color: var(--text); font-variant-numeric: tabular-nums; }
+.rp-votes { margin: 14px 0 6px; padding: 12px 14px; border: 1px solid var(--border); border-radius: 12px; }
+.rp-votes figcaption { font-size: 0.82rem; font-weight: 700; color: var(--text); margin-bottom: 8px; }
+.rp-votes ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+.rp-votes li { display: grid; gap: 3px; font-size: 0.86rem; }
+.rp-votes small { color: var(--text-3); font-size: 0.76rem; }
+.rp-bar { display: flex; height: 10px; border-radius: 5px; overflow: hidden; background: var(--surface-2); }
+.rp-bar i, .rp-key i { display: block; }
+.rp-bar i.y, .rp-key i.y { background: #2a78d6; }
+.rp-bar i.n, .rp-key i.n { background: #e0812f; }
+.rp-bar i.a, .rp-key i.a { background: #a3acb6; }
+.rp-key { display: flex; gap: 12px; margin: 8px 0 0 !important; font-size: 0.74rem !important; color: var(--text-3); }
+.rp-key span { display: inline-flex; align-items: center; gap: 4px; }
+.rp-key i { width: 10px; height: 10px; border-radius: 3px; }
+.rp-more { margin-top: 20px; font-size: 0.86rem; }
+.rp-nav { display: flex; justify-content: space-between; margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--border); font-size: 0.88rem; }
+.rp-item small { font-size: 0.76rem; color: var(--accent); font-weight: 600; }
+@media (max-width: 560px) { .rp-nums { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
