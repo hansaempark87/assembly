@@ -2345,6 +2345,13 @@
   "pdf": "https://record.assembly.go.kr/assembly/viewer/minutes/download/pdf.do?id=57367"
  },
  {
+  "id": "N054661",
+  "date": "2026-10-08",
+  "sess": "제439회",
+  "committee": "국토교통위원회",
+  "pdf": "https://record.assembly.go.kr/assembly/viewer/minutes/download/pdf.do?id=57502"
+ },
+ {
   "id": "N054517",
   "date": "2026-10-08",
   "sess": "제439회",
@@ -2534,6 +2541,13 @@
   "pdf": "https://record.assembly.go.kr/assembly/viewer/minutes/download/pdf.do?id=57411"
  },
  {
+  "id": "N054590",
+  "date": "2026-10-13",
+  "sess": "제439회",
+  "committee": "정무위원회",
+  "pdf": "https://record.assembly.go.kr/assembly/viewer/minutes/download/pdf.do?id=57441"
+ },
+ {
   "id": "N054608",
   "date": "2026-10-13",
   "sess": "제439회",
@@ -2632,11 +2646,25 @@
   "pdf": "https://record.assembly.go.kr/assembly/viewer/minutes/download/pdf.do?id=57458"
  },
  {
+  "id": "N054700",
+  "date": "2026-10-16",
+  "sess": "제439회",
+  "committee": "과학기술정보방송통신위원회",
+  "pdf": "https://record.assembly.go.kr/assembly/viewer/minutes/download/pdf.do?id=57574"
+ },
+ {
   "id": "N054530",
   "date": "2026-10-16",
   "sess": "제439회",
   "committee": "교육위원회",
   "pdf": "https://record.assembly.go.kr/assembly/viewer/minutes/download/pdf.do?id=57362"
+ },
+ {
+  "id": "N054521",
+  "date": "2026-10-16",
+  "sess": "제439회",
+  "committee": "기후에너지환경노동위원회",
+  "pdf": "https://record.assembly.go.kr/assembly/viewer/minutes/download/pdf.do?id=57357"
  },
  {
   "id": "N054675",
@@ -2651,6 +2679,13 @@
   "sess": "제439회",
   "committee": "법제사법위원회",
   "pdf": "https://record.assembly.go.kr/assembly/viewer/minutes/download/pdf.do?id=57514"
+ },
+ {
+  "id": "N054554",
+  "date": "2026-10-16",
+  "sess": "제439회",
+  "committee": "보건복지위원회",
+  "pdf": "https://record.assembly.go.kr/assembly/viewer/minutes/download/pdf.do?id=57415"
  },
  {
   "id": "N054633",
@@ -2756,6 +2791,20 @@
   "sess": "제439회",
   "committee": "법제사법위원회",
   "pdf": "https://record.assembly.go.kr/assembly/viewer/minutes/download/pdf.do?id=57517"
+ },
+ {
+  "id": "N054656",
+  "date": "2026-10-20",
+  "sess": "제439회",
+  "committee": "법제사법위원회",
+  "pdf": "https://record.assembly.go.kr/assembly/viewer/minutes/download/pdf.do?id=57518"
+ },
+ {
+  "id": "N054657",
+  "date": "2026-10-20",
+  "sess": "제439회",
+  "committee": "법제사법위원회",
+  "pdf": "https://record.assembly.go.kr/assembly/viewer/minutes/download/pdf.do?id=57519"
  },
  {
   "id": "N054637",
