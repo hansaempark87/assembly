@@ -2632,6 +2632,13 @@
   "pdf": "https://record.assembly.go.kr/assembly/viewer/minutes/download/pdf.do?id=57493"
  },
  {
+  "id": "N054591",
+  "date": "2026-10-15",
+  "sess": "제439회",
+  "committee": "정무위원회",
+  "pdf": "https://record.assembly.go.kr/assembly/viewer/minutes/download/pdf.do?id=57442"
+ },
+ {
   "id": "N054610",
   "date": "2026-10-15",
   "sess": "제439회",
@@ -2779,6 +2786,20 @@
   "pdf": "https://record.assembly.go.kr/assembly/viewer/minutes/download/pdf.do?id=57363"
  },
  {
+  "id": "N054568",
+  "date": "2026-10-20",
+  "sess": "제439회",
+  "committee": "국방위원회",
+  "pdf": "https://record.assembly.go.kr/assembly/viewer/minutes/download/pdf.do?id=57428"
+ },
+ {
+  "id": "N054569",
+  "date": "2026-10-20",
+  "sess": "제439회",
+  "committee": "국방위원회",
+  "pdf": "https://record.assembly.go.kr/assembly/viewer/minutes/download/pdf.do?id=57393"
+ },
+ {
   "id": "N054654",
   "date": "2026-10-20",
   "sess": "제439회",
@@ -2835,6 +2856,27 @@
   "pdf": "https://record.assembly.go.kr/assembly/viewer/minutes/download/pdf.do?id=57459"
  },
  {
+  "id": "N054613",
+  "date": "2026-10-20",
+  "sess": "제439회",
+  "committee": "행정안전위원회",
+  "pdf": "https://record.assembly.go.kr/assembly/viewer/minutes/download/pdf.do?id=57460"
+ },
+ {
+  "id": "N054614",
+  "date": "2026-10-20",
+  "sess": "제439회",
+  "committee": "행정안전위원회",
+  "pdf": "https://record.assembly.go.kr/assembly/viewer/minutes/download/pdf.do?id=57461"
+ },
+ {
+  "id": "N054616",
+  "date": "2026-10-20",
+  "sess": "제439회",
+  "committee": "행정안전위원회",
+  "pdf": "https://record.assembly.go.kr/assembly/viewer/minutes/download/pdf.do?id=57475"
+ },
+ {
   "id": "N054533",
   "date": "2026-10-21",
   "sess": "제439회",
@@ -2875,6 +2917,13 @@
   "sess": "제439회",
   "committee": "국방위원회",
   "pdf": "https://record.assembly.go.kr/assembly/viewer/minutes/download/pdf.do?id=57394"
+ },
+ {
+  "id": "N054692",
+  "date": "2026-10-22",
+  "sess": "제439회",
+  "committee": "국토교통위원회",
+  "pdf": "https://record.assembly.go.kr/assembly/viewer/minutes/download/pdf.do?id=57570"
  },
  {
   "id": "N054679",

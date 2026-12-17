@@ -1,56 +1,76 @@
 {
- "checked": "2026-12-14T10:04:55",
+ "checked": "2026-12-17T02:10:13",
  "service": "TotalExpenditure5",
  "years": {
   "2018": {
-   "ok": false,
-   "why": "redirected to an error page",
-   "status": 200
+   "ok": true,
+   "total": 0,
+   "result": null,
+   "fields": [],
+   "sample": null
   },
   "2019": {
-   "ok": false,
-   "why": "redirected to an error page",
-   "status": 200
+   "ok": true,
+   "total": 0,
+   "result": null,
+   "fields": [],
+   "sample": null
   },
   "2020": {
-   "ok": false,
-   "why": "redirected to an error page",
-   "status": 200
+   "ok": true,
+   "total": 0,
+   "result": null,
+   "fields": [],
+   "sample": null
   },
   "2021": {
-   "ok": false,
-   "why": "redirected to an error page",
-   "status": 200
+   "ok": true,
+   "total": 0,
+   "result": null,
+   "fields": [],
+   "sample": null
   },
   "2022": {
-   "ok": false,
-   "why": "redirected to an error page",
-   "status": 200
+   "ok": true,
+   "total": 0,
+   "result": null,
+   "fields": [],
+   "sample": null
   },
   "2023": {
-   "ok": false,
-   "why": "redirected to an error page",
-   "status": 200
+   "ok": true,
+   "total": 0,
+   "result": null,
+   "fields": [],
+   "sample": null
   },
   "2024": {
-   "ok": false,
-   "why": "redirected to an error page",
-   "status": 200
+   "ok": true,
+   "total": 0,
+   "result": null,
+   "fields": [],
+   "sample": null
   },
   "2025": {
-   "ok": false,
-   "why": "redirected to an error page",
-   "status": 200
+   "ok": true,
+   "total": 0,
+   "result": null,
+   "fields": [],
+   "sample": null
   },
   "2026": {
-   "ok": false,
-   "why": "redirected to an error page",
-   "status": 200
+   "ok": true,
+   "total": 0,
+   "result": null,
+   "fields": [],
+   "sample": null
   },
   "2027": {
-   "ok": false,
-   "why": "redirected to an error page",
-   "status": 200
+   "ok": true,
+   "total": 0,
+   "result": null,
+   "fields": [],
+   "sample": null
   }
  }
 }
