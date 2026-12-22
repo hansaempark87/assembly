@@ -1,56 +1,46 @@
 {
- "checked": "2026-12-18T00:40:17",
+ "checked": "2026-12-22T03:00:57",
  "service": "TotalExpenditure5",
  "years": {
   "2018": {
    "ok": false,
-   "why": "redirected to an error page",
-   "status": 200
+   "why": "HTTP Error 307: The HTTP server returned a redirect error that would lead to an infinite loop.\nThe last 30x error message was:\nTemporary Redirect"
   },
   "2019": {
    "ok": false,
-   "why": "redirected to an error page",
-   "status": 200
+   "why": "HTTP Error 307: The HTTP server returned a redirect error that would lead to an infinite loop.\nThe last 30x error message was:\nTemporary Redirect"
   },
   "2020": {
    "ok": false,
-   "why": "redirected to an error page",
-   "status": 200
+   "why": "HTTP Error 307: The HTTP server returned a redirect error that would lead to an infinite loop.\nThe last 30x error message was:\nTemporary Redirect"
   },
   "2021": {
    "ok": false,
-   "why": "redirected to an error page",
-   "status": 200
+   "why": "HTTP Error 307: The HTTP server returned a redirect error that would lead to an infinite loop.\nThe last 30x error message was:\nTemporary Redirect"
   },
   "2022": {
    "ok": false,
-   "why": "redirected to an error page",
-   "status": 200
+   "why": "HTTP Error 307: The HTTP server returned a redirect error that would lead to an infinite loop.\nThe last 30x error message was:\nTemporary Redirect"
   },
   "2023": {
    "ok": false,
-   "why": "redirected to an error page",
-   "status": 200
+   "why": "HTTP Error 307: The HTTP server returned a redirect error that would lead to an infinite loop.\nThe last 30x error message was:\nTemporary Redirect"
   },
   "2024": {
    "ok": false,
-   "why": "redirected to an error page",
-   "status": 200
+   "why": "HTTP Error 307: The HTTP server returned a redirect error that would lead to an infinite loop.\nThe last 30x error message was:\nTemporary Redirect"
   },
   "2025": {
    "ok": false,
-   "why": "redirected to an error page",
-   "status": 200
+   "why": "HTTP Error 307: The HTTP server returned a redirect error that would lead to an infinite loop.\nThe last 30x error message was:\nTemporary Redirect"
   },
   "2026": {
    "ok": false,
-   "why": "redirected to an error page",
-   "status": 200
+   "why": "HTTP Error 307: The HTTP server returned a redirect error that would lead to an infinite loop.\nThe last 30x error message was:\nTemporary Redirect"
   },
   "2027": {
    "ok": false,
-   "why": "redirected to an error page",
-   "status": 200
+   "why": "HTTP Error 307: The HTTP server returned a redirect error that would lead to an infinite loop.\nThe last 30x error message was:\nTemporary Redirect"
   }
  }
 }
