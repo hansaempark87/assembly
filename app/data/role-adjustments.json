@@ -2,7 +2,7 @@
   "generated_from": {
     "roles": "member-roles.json",
     "source": "data/source",
-    "eval_end": "2026-12-23"
+    "eval_end": "2026-12-25"
   },
   "members": {
     "ARP89147": {
@@ -10,10 +10,10 @@
       "periods": [
         {
           "start": "2025-07-25",
-          "end": "2026-12-23"
+          "end": "2026-12-25"
         }
       ],
-      "role_days": 517,
+      "role_days": 519,
       "votes": {
         "eligible": 1180,
         "participated": 29,
@@ -41,10 +41,10 @@
       "periods": [
         {
           "start": "2026-06-05",
-          "end": "2026-12-23"
+          "end": "2026-12-25"
         }
       ],
-      "role_days": 202,
+      "role_days": 204,
       "votes": {
         "eligible": 375,
         "participated": 275,
@@ -103,10 +103,10 @@
       "periods": [
         {
           "start": "2025-07-19",
-          "end": "2026-12-23"
+          "end": "2026-12-25"
         }
       ],
-      "role_days": 523,
+      "role_days": 525,
       "votes": {
         "eligible": 1180,
         "participated": 87,
@@ -258,10 +258,10 @@
       "periods": [
         {
           "start": "2025-07-21",
-          "end": "2026-12-23"
+          "end": "2026-12-25"
         }
       ],
-      "role_days": 521,
+      "role_days": 523,
       "votes": {
         "eligible": 1180,
         "participated": 42,
